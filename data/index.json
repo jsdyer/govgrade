@@ -1,22 +1,22 @@
 {
   "available_count": 10,
-  "capture_count": 2,
-  "captured_at": "2026-11-23T00:55:54Z",
+  "capture_count": 3,
+  "captured_at": "2026-11-29T09:52:46Z",
   "config_sha256": "29126d98ccbad59b79bf900d4066d1fd017e800911bfbb526b24501e760bfa2c",
   "coverage": "12 owned sites enabled, 10 reports available in this capture, 5 selected sites paused. TLS reports remain at SSL Labs.",
   "history_url": "./manifest.json",
-  "latest": "history/2026-11-23T005554Z.json",
+  "latest": "history/2026-11-29T095246Z.json",
   "record_count": 17,
   "schema_version": 1,
   "sites": [
     {
-      "grade": "F",
+      "grade": "D",
       "host": "coolcode.ca",
       "observatory_state": "ready",
       "tls_state": "permission_required"
     },
     {
-      "grade": "F",
+      "grade": "D-",
       "host": "jsdyer.github.io",
       "observatory_state": "ready",
       "tls_state": "permission_required"
@@ -64,7 +64,7 @@
       "tls_state": "permission_required"
     },
     {
-      "grade": "F",
+      "grade": "B",
       "host": "funapps.ca",
       "observatory_state": "ready",
       "tls_state": "permission_required"

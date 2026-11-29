@@ -9,6 +9,11 @@
       "captured_at": "2026-11-23T00:55:54Z",
       "path": "history/2026-11-23T005554Z.json",
       "sha256": "7a8d34fec228b56c348bd7d02f3a46321ae465ff49d6fb5de69e2de0078919de"
+    },
+    {
+      "captured_at": "2026-11-29T09:52:46Z",
+      "path": "history/2026-11-29T095246Z.json",
+      "sha256": "3122cec33a9178e7a262af6a5cab2849bacbc04158d91c035cd579901b199649"
     }
   ],
   "schema_version": 1
