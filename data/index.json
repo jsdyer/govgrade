@@ -1,11 +1,11 @@
 {
   "available_count": 10,
-  "capture_count": 3,
-  "captured_at": "2026-11-29T09:52:46Z",
+  "capture_count": 4,
+  "captured_at": "2026-11-29T16:30:06Z",
   "config_sha256": "29126d98ccbad59b79bf900d4066d1fd017e800911bfbb526b24501e760bfa2c",
   "coverage": "12 owned sites enabled, 10 reports available in this capture, 5 selected sites paused. TLS reports remain at SSL Labs.",
   "history_url": "./manifest.json",
-  "latest": "history/2026-11-29T095246Z.json",
+  "latest": "history/2026-11-29T163006Z.json",
   "record_count": 17,
   "schema_version": 1,
   "sites": [
