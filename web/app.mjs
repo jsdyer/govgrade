@@ -15,3 +15,10 @@ $('#search').addEventListener('input',render);$('#coverage').addEventListener('c
 try{manifest=await getJSON('./data/manifest.json');manifest.captures.forEach((c,i)=>{const o=el('option',formatDate(c.captured_at));o.value=String(i);$('#capture').append(o);});$('#capture').value=String(manifest.captures.length-1);await loadCapture();}catch(error){fail(error);}
 
 getJSON('./data/settings.json').then(c=>{$('#owned-sites').textContent=c.owned_sites.map(s=>s.name+' ('+s.host+')').join(' · ');}).catch(()=>{$('#owned-sites').textContent='Open config/sites.json for the current list.';});
+
+// Open the comparison panel when following its in-page link or a bookmark.
+function revealComparison() {
+  if (location.hash === '#compare') document.getElementById('compare').open = true;
+}
+window.addEventListener('hashchange', revealComparison);
+revealComparison();

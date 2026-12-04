@@ -1,7 +1,7 @@
 {
   "id": "govgrade",
   "title": "Gov Grade",
-  "description": "Compare dated security assessments and locally imported reports.",
+  "description": "Browse weekly website report cards for CoolCode and Jeffrey Dyer’s other domains, or compare a saved MDN report privately.",
   "category": "security",
   "tags": [
     "canada",
@@ -16,7 +16,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Dated MDN header reports for twelve owned sites, local comparisons and personal SSL Labs checks; government rows are coverage notes.",
+    "detail": "MDN Observatory reports for the developer’s domains. Government entries have no grades.",
     "cadence": "Weekly"
   }
 }

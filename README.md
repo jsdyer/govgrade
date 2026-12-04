@@ -1,9 +1,9 @@
 # Gov Grade
 
-A static, dated evidence viewer for security-header and TLS provider assessments of selected Canadian websites. Works at `https://coolcode.ca/govgrade/`. Browser controls operate on versioned JSON; they never submit scans.
+A static, dated evidence viewer for security-header and TLS provider assessments of the developer’s own domains. Works at `https://coolcode.ca/govgrade/`. Browser controls operate on versioned JSON; they never submit scans.
 
 <!-- coolcode:guide -->
-Inspect the saved CoolCode header report and individual MDN findings. The owner can run Personal TLS · Check an owned site in GitHub Actions selecting any configured owned hostname and using SSLLABS_EMAIL, then open the provider report from the run Summary. Existing MDN JSON imports stay in this tab for comparison. The HTTP grade explanation lists provider point deductions and keeps it distinct from TLS. Available reports are shown first; uncollected government targets appear only when explicitly viewing coverage notes.
+Choose coolcode.ca and switch the capture date to compare weekly reports. The public archive covers Jeffrey Dyer’s domains. A parked domain can have a grade if its server responds. Government entries are placeholders. A saved MDN report for another site can be compared privately in the current tab. Imports never enter the public archive.
 <!-- /coolcode:guide -->
 
 ## Actual coverage and limitations

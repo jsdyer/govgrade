@@ -26,6 +26,9 @@ def main():
                 page.goto(f'http://127.0.0.1:{server.server_port}/{ROOT.name}/')
                 page.locator('#edition').filter(has_text='Captured').wait_for()
                 assert page.locator('#sites button').count()==available_count
+                assert 'parked domain' in page.locator('.intro').inner_text()
+                assert page.locator('#compare summary').is_visible()
+                assert not page.locator('#manage-sites').evaluate('el => el.open')
                 assert page.locator('a[href*=personal-tls]').count()>=1
                 page.locator('#coverage').select_option('all')
                 assert page.locator('#sites button').count()==site_count
@@ -45,7 +48,8 @@ def main():
                 assert page.locator('#sites button').count()==available_count
                 with page.expect_download() as event: page.locator('#export').click()
                 assert event.value.suggested_filename=='govgrade-reports.csv'
-                page.locator('summary').filter(has_text='Compare a report').click()
+                page.locator('.callout a[href="#compare"]').click()
+                page.locator('#import').wait_for()
                 payload={'scan':{'grade':'A','score':90,'algorithm_version':6,'scanned_at':'2026-11-22T00:00:00Z'},'tests':{'test':{'title':'<img src=x onerror=alert(1)>','pass':False,'result':'literal text'}}}
                 page.locator('#import').set_input_files({'name':'report.json','mimeType':'application/json','buffer':json.dumps(payload).encode()})
                 page.locator('#import-status').filter(has_text='Loaded into this tab').wait_for()
