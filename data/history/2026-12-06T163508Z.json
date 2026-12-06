@@ -1,0 +1,1574 @@
+{
+  "captured_at": "2026-12-06T16:35:08Z",
+  "schema_version": 1,
+  "sites": [
+    {
+      "group": "owned",
+      "host": "coolcode.ca",
+      "name": "CoolCode",
+      "observatory": {
+        "algorithm_version": 6,
+        "grade": "D",
+        "history": [
+          {
+            "algorithm_version": null,
+            "grade": "D",
+            "id": 137988567,
+            "scanned_at": "2026-11-29T09:51:51.309Z",
+            "score": 30
+          },
+          {
+            "algorithm_version": null,
+            "grade": "F",
+            "id": 136992363,
+            "scanned_at": "2026-11-22T14:56:38.930Z",
+            "score": 10
+          }
+        ],
+        "raw_sha256": "205cbdd1ec2edb7744b0e9ab439ba910f9a240a8b1e0cdedc88af241163bf337",
+        "retrieved_at": "2026-12-06T16:34:44Z",
+        "scan_id": 139214422,
+        "scanned_at": "2026-12-06T09:46:18.511Z",
+        "score": 30,
+        "state": "ready",
+        "tests": [
+          {
+            "id": "content-security-policy",
+            "pass": false,
+            "result": "csp-not-implemented",
+            "score_modifier": -25,
+            "title": "Content Security Policy (CSP)"
+          },
+          {
+            "id": "cookies",
+            "pass": null,
+            "result": "cookies-not-found",
+            "score_modifier": 0,
+            "title": "Cookies"
+          },
+          {
+            "id": "cross-origin-embedder-policy",
+            "pass": true,
+            "result": "coep-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Embedder Policy"
+          },
+          {
+            "id": "cross-origin-opener-policy",
+            "pass": true,
+            "result": "coop-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Opener Policy"
+          },
+          {
+            "id": "cross-origin-resource-sharing",
+            "pass": true,
+            "result": "cross-origin-resource-sharing-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Sharing (CORS)"
+          },
+          {
+            "id": "redirection",
+            "pass": true,
+            "result": "redirection-to-https",
+            "score_modifier": 0,
+            "title": "Redirection"
+          },
+          {
+            "id": "referrer-policy",
+            "pass": null,
+            "result": "referrer-policy-not-implemented",
+            "score_modifier": 0,
+            "title": "Referrer Policy"
+          },
+          {
+            "id": "strict-transport-security",
+            "pass": false,
+            "result": "hsts-not-implemented",
+            "score_modifier": -20,
+            "title": "Strict Transport Security (HSTS)"
+          },
+          {
+            "id": "subresource-integrity",
+            "pass": null,
+            "result": "sri-not-implemented-but-all-scripts-loaded-from-secure-origin",
+            "score_modifier": 0,
+            "title": "Subresource Integrity"
+          },
+          {
+            "id": "x-content-type-options",
+            "pass": false,
+            "result": "x-content-type-options-not-implemented",
+            "score_modifier": -5,
+            "title": "X-Content-Type-Options"
+          },
+          {
+            "id": "x-frame-options",
+            "pass": false,
+            "result": "x-frame-options-not-implemented",
+            "score_modifier": -20,
+            "title": "X-Frame-Options"
+          },
+          {
+            "id": "cross-origin-resource-policy",
+            "pass": null,
+            "result": "corp-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Policy"
+          }
+        ],
+        "tests_failed": 4,
+        "tests_passed": 8,
+        "tests_quantity": 12
+      },
+      "region": "Canada",
+      "tls": {
+        "endpoints": [],
+        "grade": null,
+        "message": "Public-site API use and publication require express Qualys permission plus site-owner permission. A registered SSLLABS_EMAIL secret alone is insufficient.",
+        "state": "permission_required"
+      }
+    },
+    {
+      "group": "owned",
+      "host": "jsdyer.github.io",
+      "name": "GitHub Pages",
+      "observatory": {
+        "algorithm_version": 6,
+        "grade": "D-",
+        "history": [
+          {
+            "algorithm_version": null,
+            "grade": "D-",
+            "id": 137988569,
+            "scanned_at": "2026-11-29T09:51:52.898Z",
+            "score": 25
+          },
+          {
+            "algorithm_version": null,
+            "grade": "F",
+            "id": 137049610,
+            "scanned_at": "2026-11-23T00:51:58.438Z",
+            "score": 10
+          }
+        ],
+        "raw_sha256": "4fcc783e85b3a663ceae09ad3ddb8a959101342978f63791747aa24c79e64f86",
+        "retrieved_at": "2026-12-06T16:34:46Z",
+        "scan_id": 139214424,
+        "scanned_at": "2026-12-06T09:46:20.255Z",
+        "score": 25,
+        "state": "ready",
+        "tests": [
+          {
+            "id": "content-security-policy",
+            "pass": false,
+            "result": "csp-not-implemented",
+            "score_modifier": -25,
+            "title": "Content Security Policy (CSP)"
+          },
+          {
+            "id": "cookies",
+            "pass": null,
+            "result": "cookies-not-found",
+            "score_modifier": 0,
+            "title": "Cookies"
+          },
+          {
+            "id": "cross-origin-embedder-policy",
+            "pass": true,
+            "result": "coep-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Embedder Policy"
+          },
+          {
+            "id": "cross-origin-opener-policy",
+            "pass": true,
+            "result": "coop-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Opener Policy"
+          },
+          {
+            "id": "cross-origin-resource-sharing",
+            "pass": true,
+            "result": "cross-origin-resource-sharing-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Sharing (CORS)"
+          },
+          {
+            "id": "redirection",
+            "pass": false,
+            "result": "redirection-off-host-from-http",
+            "score_modifier": -5,
+            "title": "Redirection"
+          },
+          {
+            "id": "referrer-policy",
+            "pass": null,
+            "result": "referrer-policy-not-implemented",
+            "score_modifier": 0,
+            "title": "Referrer Policy"
+          },
+          {
+            "id": "strict-transport-security",
+            "pass": false,
+            "result": "hsts-not-implemented",
+            "score_modifier": -20,
+            "title": "Strict Transport Security (HSTS)"
+          },
+          {
+            "id": "subresource-integrity",
+            "pass": null,
+            "result": "sri-not-implemented-but-all-scripts-loaded-from-secure-origin",
+            "score_modifier": 0,
+            "title": "Subresource Integrity"
+          },
+          {
+            "id": "x-content-type-options",
+            "pass": false,
+            "result": "x-content-type-options-not-implemented",
+            "score_modifier": -5,
+            "title": "X-Content-Type-Options"
+          },
+          {
+            "id": "x-frame-options",
+            "pass": false,
+            "result": "x-frame-options-not-implemented",
+            "score_modifier": -20,
+            "title": "X-Frame-Options"
+          },
+          {
+            "id": "cross-origin-resource-policy",
+            "pass": null,
+            "result": "corp-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Policy"
+          }
+        ],
+        "tests_failed": 5,
+        "tests_passed": 7,
+        "tests_quantity": 12
+      },
+      "region": "Canada",
+      "tls": {
+        "endpoints": [],
+        "grade": null,
+        "message": "Public-site API use and publication require express Qualys permission plus site-owner permission. A registered SSLLABS_EMAIL secret alone is insufficient.",
+        "state": "permission_required"
+      }
+    },
+    {
+      "group": "owned",
+      "host": "liminalhacker.com",
+      "name": "Liminal Hacker",
+      "observatory": {
+        "algorithm_version": 6,
+        "grade": "D+",
+        "history": [
+          {
+            "algorithm_version": null,
+            "grade": "D+",
+            "id": 137049623,
+            "scanned_at": "2026-11-23T00:52:00.280Z",
+            "score": 40
+          }
+        ],
+        "raw_sha256": "98e8b694caf8983987f29b360324a8f765602448cc57440b8b4e48174ae60fc8",
+        "retrieved_at": "2026-12-06T16:34:47Z",
+        "scan_id": 139214428,
+        "scanned_at": "2026-12-06T09:46:22.077Z",
+        "score": 40,
+        "state": "ready",
+        "tests": [
+          {
+            "id": "content-security-policy",
+            "pass": false,
+            "result": "csp-implemented-with-unsafe-inline",
+            "score_modifier": -20,
+            "title": "Content Security Policy (CSP)"
+          },
+          {
+            "id": "cookies",
+            "pass": null,
+            "result": "cookies-not-found",
+            "score_modifier": 0,
+            "title": "Cookies"
+          },
+          {
+            "id": "cross-origin-embedder-policy",
+            "pass": true,
+            "result": "coep-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Embedder Policy"
+          },
+          {
+            "id": "cross-origin-opener-policy",
+            "pass": true,
+            "result": "coop-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Opener Policy"
+          },
+          {
+            "id": "cross-origin-resource-sharing",
+            "pass": true,
+            "result": "cross-origin-resource-sharing-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Sharing (CORS)"
+          },
+          {
+            "id": "redirection",
+            "pass": false,
+            "result": "redirection-missing",
+            "score_modifier": -20,
+            "title": "Redirection"
+          },
+          {
+            "id": "referrer-policy",
+            "pass": true,
+            "result": "referrer-policy-private",
+            "score_modifier": 5,
+            "title": "Referrer Policy"
+          },
+          {
+            "id": "strict-transport-security",
+            "pass": false,
+            "result": "hsts-not-implemented-no-https",
+            "score_modifier": -20,
+            "title": "Strict Transport Security (HSTS)"
+          },
+          {
+            "id": "subresource-integrity",
+            "pass": null,
+            "result": "sri-not-implemented-but-all-scripts-loaded-from-secure-origin",
+            "score_modifier": 0,
+            "title": "Subresource Integrity"
+          },
+          {
+            "id": "x-content-type-options",
+            "pass": true,
+            "result": "x-content-type-options-nosniff",
+            "score_modifier": 0,
+            "title": "X-Content-Type-Options"
+          },
+          {
+            "id": "x-frame-options",
+            "pass": true,
+            "result": "x-frame-options-implemented-via-csp",
+            "score_modifier": 5,
+            "title": "X-Frame-Options"
+          },
+          {
+            "id": "cross-origin-resource-policy",
+            "pass": null,
+            "result": "corp-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Policy"
+          }
+        ],
+        "tests_failed": 3,
+        "tests_passed": 9,
+        "tests_quantity": 12
+      },
+      "region": "Canada",
+      "tls": {
+        "endpoints": [],
+        "grade": null,
+        "message": "Public-site API use and publication require express Qualys permission plus site-owner permission. A registered SSLLABS_EMAIL secret alone is insufficient.",
+        "state": "permission_required"
+      }
+    },
+    {
+      "group": "owned",
+      "host": "slashaccess.com",
+      "name": "Slash Access",
+      "observatory": {
+        "algorithm_version": 6,
+        "grade": "D+",
+        "history": [
+          {
+            "algorithm_version": null,
+            "grade": "D+",
+            "id": 137049639,
+            "scanned_at": "2026-11-23T00:52:10.524Z",
+            "score": 40
+          }
+        ],
+        "raw_sha256": "adafb72cb66e2036ded3e17d82eb831ff81e59b7aa6831dc4de0d67968e8d2f2",
+        "retrieved_at": "2026-12-06T16:34:48Z",
+        "scan_id": 139214439,
+        "scanned_at": "2026-12-06T09:46:32.336Z",
+        "score": 40,
+        "state": "ready",
+        "tests": [
+          {
+            "id": "content-security-policy",
+            "pass": false,
+            "result": "csp-implemented-with-unsafe-inline",
+            "score_modifier": -20,
+            "title": "Content Security Policy (CSP)"
+          },
+          {
+            "id": "cookies",
+            "pass": null,
+            "result": "cookies-not-found",
+            "score_modifier": 0,
+            "title": "Cookies"
+          },
+          {
+            "id": "cross-origin-embedder-policy",
+            "pass": true,
+            "result": "coep-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Embedder Policy"
+          },
+          {
+            "id": "cross-origin-opener-policy",
+            "pass": true,
+            "result": "coop-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Opener Policy"
+          },
+          {
+            "id": "cross-origin-resource-sharing",
+            "pass": true,
+            "result": "cross-origin-resource-sharing-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Sharing (CORS)"
+          },
+          {
+            "id": "redirection",
+            "pass": false,
+            "result": "redirection-missing",
+            "score_modifier": -20,
+            "title": "Redirection"
+          },
+          {
+            "id": "referrer-policy",
+            "pass": true,
+            "result": "referrer-policy-private",
+            "score_modifier": 5,
+            "title": "Referrer Policy"
+          },
+          {
+            "id": "strict-transport-security",
+            "pass": false,
+            "result": "hsts-not-implemented-no-https",
+            "score_modifier": -20,
+            "title": "Strict Transport Security (HSTS)"
+          },
+          {
+            "id": "subresource-integrity",
+            "pass": null,
+            "result": "sri-not-implemented-but-all-scripts-loaded-from-secure-origin",
+            "score_modifier": 0,
+            "title": "Subresource Integrity"
+          },
+          {
+            "id": "x-content-type-options",
+            "pass": true,
+            "result": "x-content-type-options-nosniff",
+            "score_modifier": 0,
+            "title": "X-Content-Type-Options"
+          },
+          {
+            "id": "x-frame-options",
+            "pass": true,
+            "result": "x-frame-options-implemented-via-csp",
+            "score_modifier": 5,
+            "title": "X-Frame-Options"
+          },
+          {
+            "id": "cross-origin-resource-policy",
+            "pass": null,
+            "result": "corp-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Policy"
+          }
+        ],
+        "tests_failed": 3,
+        "tests_passed": 9,
+        "tests_quantity": 12
+      },
+      "region": "Canada",
+      "tls": {
+        "endpoints": [],
+        "grade": null,
+        "message": "Public-site API use and publication require express Qualys permission plus site-owner permission. A registered SSLLABS_EMAIL secret alone is insufficient.",
+        "state": "permission_required"
+      }
+    },
+    {
+      "group": "owned",
+      "host": "jsdtechnologies.ca",
+      "name": "JSD Technologies",
+      "observatory": {
+        "algorithm_version": 6,
+        "grade": "D",
+        "history": [
+          {
+            "algorithm_version": 6,
+            "grade": "D",
+            "id": 139214453,
+            "scanned_at": "2026-12-06T09:46:42.670Z",
+            "score": 30
+          }
+        ],
+        "raw_sha256": "a3f05474ee82a47926de6a96490c4f57cfed9cc60aa87c56fa2bddcbc79c462d",
+        "retrieved_at": "2026-12-06T16:34:49Z",
+        "scan_id": 139214453,
+        "scanned_at": "2026-12-06T09:46:42.670Z",
+        "score": 30,
+        "state": "ready",
+        "tests": [
+          {
+            "id": "content-security-policy",
+            "pass": false,
+            "result": "csp-not-implemented",
+            "score_modifier": -25,
+            "title": "Content Security Policy (CSP)"
+          },
+          {
+            "id": "cookies",
+            "pass": null,
+            "result": "cookies-not-found",
+            "score_modifier": 0,
+            "title": "Cookies"
+          },
+          {
+            "id": "cross-origin-embedder-policy",
+            "pass": true,
+            "result": "coep-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Embedder Policy"
+          },
+          {
+            "id": "cross-origin-opener-policy",
+            "pass": true,
+            "result": "coop-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Opener Policy"
+          },
+          {
+            "id": "cross-origin-resource-sharing",
+            "pass": true,
+            "result": "cross-origin-resource-sharing-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Sharing (CORS)"
+          },
+          {
+            "id": "redirection",
+            "pass": true,
+            "result": "redirection-to-https",
+            "score_modifier": 0,
+            "title": "Redirection"
+          },
+          {
+            "id": "referrer-policy",
+            "pass": null,
+            "result": "referrer-policy-not-implemented",
+            "score_modifier": 0,
+            "title": "Referrer Policy"
+          },
+          {
+            "id": "strict-transport-security",
+            "pass": false,
+            "result": "hsts-not-implemented",
+            "score_modifier": -20,
+            "title": "Strict Transport Security (HSTS)"
+          },
+          {
+            "id": "subresource-integrity",
+            "pass": null,
+            "result": "sri-not-implemented-but-all-scripts-loaded-from-secure-origin",
+            "score_modifier": 0,
+            "title": "Subresource Integrity"
+          },
+          {
+            "id": "x-content-type-options",
+            "pass": false,
+            "result": "x-content-type-options-not-implemented",
+            "score_modifier": -5,
+            "title": "X-Content-Type-Options"
+          },
+          {
+            "id": "x-frame-options",
+            "pass": false,
+            "result": "x-frame-options-not-implemented",
+            "score_modifier": -20,
+            "title": "X-Frame-Options"
+          },
+          {
+            "id": "cross-origin-resource-policy",
+            "pass": null,
+            "result": "corp-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Policy"
+          }
+        ],
+        "tests_failed": 4,
+        "tests_passed": 8,
+        "tests_quantity": 12
+      },
+      "region": "Canada",
+      "tls": {
+        "endpoints": [],
+        "grade": null,
+        "message": "Public-site API use and publication require express Qualys permission plus site-owner permission. A registered SSLLABS_EMAIL secret alone is insufficient.",
+        "state": "permission_required"
+      }
+    },
+    {
+      "group": "owned",
+      "host": "jsd.technology",
+      "name": "JSD Technology",
+      "observatory": {
+        "grade": null,
+        "history": [],
+        "message": "No valid report was received on this attempt. Previous reports remain in earlier dated captures.",
+        "state": "fetch_failed",
+        "tests": []
+      },
+      "region": "Canada",
+      "tls": {
+        "endpoints": [],
+        "grade": null,
+        "message": "Public-site API use and publication require express Qualys permission plus site-owner permission. A registered SSLLABS_EMAIL secret alone is insufficient.",
+        "state": "permission_required"
+      }
+    },
+    {
+      "group": "owned",
+      "host": "jeffreydyer.ca",
+      "name": "Jeffrey Dyer",
+      "observatory": {
+        "algorithm_version": 6,
+        "grade": "D",
+        "history": [
+          {
+            "algorithm_version": null,
+            "grade": "D",
+            "id": 137049690,
+            "scanned_at": "2026-11-23T00:52:41.381Z",
+            "score": 30
+          }
+        ],
+        "raw_sha256": "45dd9489eaf655f5cd0ae8c26595e763188f67022b9c7ceb94563525ed316107",
+        "retrieved_at": "2026-12-06T16:35:01Z",
+        "scan_id": 139214474,
+        "scanned_at": "2026-12-06T09:46:54.471Z",
+        "score": 30,
+        "state": "ready",
+        "tests": [
+          {
+            "id": "content-security-policy",
+            "pass": false,
+            "result": "csp-not-implemented",
+            "score_modifier": -25,
+            "title": "Content Security Policy (CSP)"
+          },
+          {
+            "id": "cookies",
+            "pass": null,
+            "result": "cookies-not-found",
+            "score_modifier": 0,
+            "title": "Cookies"
+          },
+          {
+            "id": "cross-origin-embedder-policy",
+            "pass": true,
+            "result": "coep-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Embedder Policy"
+          },
+          {
+            "id": "cross-origin-opener-policy",
+            "pass": true,
+            "result": "coop-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Opener Policy"
+          },
+          {
+            "id": "cross-origin-resource-sharing",
+            "pass": true,
+            "result": "cross-origin-resource-sharing-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Sharing (CORS)"
+          },
+          {
+            "id": "redirection",
+            "pass": true,
+            "result": "redirection-to-https",
+            "score_modifier": 0,
+            "title": "Redirection"
+          },
+          {
+            "id": "referrer-policy",
+            "pass": null,
+            "result": "referrer-policy-not-implemented",
+            "score_modifier": 0,
+            "title": "Referrer Policy"
+          },
+          {
+            "id": "strict-transport-security",
+            "pass": false,
+            "result": "hsts-not-implemented",
+            "score_modifier": -20,
+            "title": "Strict Transport Security (HSTS)"
+          },
+          {
+            "id": "subresource-integrity",
+            "pass": null,
+            "result": "sri-not-implemented-but-no-scripts-loaded",
+            "score_modifier": 0,
+            "title": "Subresource Integrity"
+          },
+          {
+            "id": "x-content-type-options",
+            "pass": false,
+            "result": "x-content-type-options-not-implemented",
+            "score_modifier": -5,
+            "title": "X-Content-Type-Options"
+          },
+          {
+            "id": "x-frame-options",
+            "pass": false,
+            "result": "x-frame-options-not-implemented",
+            "score_modifier": -20,
+            "title": "X-Frame-Options"
+          },
+          {
+            "id": "cross-origin-resource-policy",
+            "pass": null,
+            "result": "corp-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Policy"
+          }
+        ],
+        "tests_failed": 4,
+        "tests_passed": 8,
+        "tests_quantity": 12
+      },
+      "region": "Canada",
+      "tls": {
+        "endpoints": [],
+        "grade": null,
+        "message": "Public-site API use and publication require express Qualys permission plus site-owner permission. A registered SSLLABS_EMAIL secret alone is insufficient.",
+        "state": "permission_required"
+      }
+    },
+    {
+      "group": "owned",
+      "host": "nethush.com",
+      "name": "NetHush",
+      "observatory": {
+        "algorithm_version": 6,
+        "grade": "F",
+        "history": [
+          {
+            "algorithm_version": null,
+            "grade": "F",
+            "id": 137049692,
+            "scanned_at": "2026-11-23T00:52:42.729Z",
+            "score": 10
+          }
+        ],
+        "raw_sha256": "6748a97fe4bdd6ea7dbe67baf64610ce83e0fe4f9ef89a7797afb83268c64ded",
+        "retrieved_at": "2026-12-06T16:35:02Z",
+        "scan_id": 139214476,
+        "scanned_at": "2026-12-06T09:46:56.041Z",
+        "score": 10,
+        "state": "ready",
+        "tests": [
+          {
+            "id": "content-security-policy",
+            "pass": false,
+            "result": "csp-not-implemented",
+            "score_modifier": -25,
+            "title": "Content Security Policy (CSP)"
+          },
+          {
+            "id": "cookies",
+            "pass": null,
+            "result": "cookies-not-found",
+            "score_modifier": 0,
+            "title": "Cookies"
+          },
+          {
+            "id": "cross-origin-embedder-policy",
+            "pass": true,
+            "result": "coep-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Embedder Policy"
+          },
+          {
+            "id": "cross-origin-opener-policy",
+            "pass": true,
+            "result": "coop-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Opener Policy"
+          },
+          {
+            "id": "cross-origin-resource-sharing",
+            "pass": true,
+            "result": "cross-origin-resource-sharing-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Sharing (CORS)"
+          },
+          {
+            "id": "redirection",
+            "pass": false,
+            "result": "redirection-missing",
+            "score_modifier": -20,
+            "title": "Redirection"
+          },
+          {
+            "id": "referrer-policy",
+            "pass": null,
+            "result": "referrer-policy-not-implemented",
+            "score_modifier": 0,
+            "title": "Referrer Policy"
+          },
+          {
+            "id": "strict-transport-security",
+            "pass": false,
+            "result": "hsts-invalid-cert",
+            "score_modifier": -20,
+            "title": "Strict Transport Security (HSTS)"
+          },
+          {
+            "id": "subresource-integrity",
+            "pass": null,
+            "result": "sri-not-implemented-but-no-scripts-loaded",
+            "score_modifier": 0,
+            "title": "Subresource Integrity"
+          },
+          {
+            "id": "x-content-type-options",
+            "pass": false,
+            "result": "x-content-type-options-not-implemented",
+            "score_modifier": -5,
+            "title": "X-Content-Type-Options"
+          },
+          {
+            "id": "x-frame-options",
+            "pass": false,
+            "result": "x-frame-options-not-implemented",
+            "score_modifier": -20,
+            "title": "X-Frame-Options"
+          },
+          {
+            "id": "cross-origin-resource-policy",
+            "pass": null,
+            "result": "corp-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Policy"
+          }
+        ],
+        "tests_failed": 5,
+        "tests_passed": 7,
+        "tests_quantity": 12
+      },
+      "region": "Canada",
+      "tls": {
+        "endpoints": [],
+        "grade": null,
+        "message": "Public-site API use and publication require express Qualys permission plus site-owner permission. A registered SSLLABS_EMAIL secret alone is insufficient.",
+        "state": "permission_required"
+      }
+    },
+    {
+      "group": "owned",
+      "host": "interweb.international",
+      "name": "Interweb International",
+      "observatory": {
+        "algorithm_version": 6,
+        "grade": "A+",
+        "history": [
+          {
+            "algorithm_version": null,
+            "grade": "A+",
+            "id": 137049695,
+            "scanned_at": "2026-11-23T00:52:44.951Z",
+            "score": 110
+          }
+        ],
+        "raw_sha256": "c3b9d7af7e0379a63da5f8cedb25ca763fd4870d5fcb24a3bcb8e566ed113ee4",
+        "retrieved_at": "2026-12-06T16:35:03Z",
+        "scan_id": 139214478,
+        "scanned_at": "2026-12-06T09:46:58.332Z",
+        "score": 110,
+        "state": "ready",
+        "tests": [
+          {
+            "id": "content-security-policy",
+            "pass": true,
+            "result": "csp-implemented-with-unsafe-inline-in-style-src-only",
+            "score_modifier": 0,
+            "title": "Content Security Policy (CSP)"
+          },
+          {
+            "id": "cookies",
+            "pass": null,
+            "result": "cookies-not-found",
+            "score_modifier": 0,
+            "title": "Cookies"
+          },
+          {
+            "id": "cross-origin-embedder-policy",
+            "pass": true,
+            "result": "coep-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Embedder Policy"
+          },
+          {
+            "id": "cross-origin-opener-policy",
+            "pass": true,
+            "result": "coop-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Opener Policy"
+          },
+          {
+            "id": "cross-origin-resource-sharing",
+            "pass": true,
+            "result": "cross-origin-resource-sharing-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Sharing (CORS)"
+          },
+          {
+            "id": "redirection",
+            "pass": true,
+            "result": "redirection-to-https",
+            "score_modifier": 0,
+            "title": "Redirection"
+          },
+          {
+            "id": "referrer-policy",
+            "pass": true,
+            "result": "referrer-policy-private",
+            "score_modifier": 5,
+            "title": "Referrer Policy"
+          },
+          {
+            "id": "strict-transport-security",
+            "pass": true,
+            "result": "hsts-implemented-max-age-at-least-six-months",
+            "score_modifier": 0,
+            "title": "Strict Transport Security (HSTS)"
+          },
+          {
+            "id": "subresource-integrity",
+            "pass": null,
+            "result": "sri-not-implemented-but-all-scripts-loaded-from-secure-origin",
+            "score_modifier": 0,
+            "title": "Subresource Integrity"
+          },
+          {
+            "id": "x-content-type-options",
+            "pass": true,
+            "result": "x-content-type-options-nosniff",
+            "score_modifier": 0,
+            "title": "X-Content-Type-Options"
+          },
+          {
+            "id": "x-frame-options",
+            "pass": true,
+            "result": "x-frame-options-implemented-via-csp",
+            "score_modifier": 5,
+            "title": "X-Frame-Options"
+          },
+          {
+            "id": "cross-origin-resource-policy",
+            "pass": null,
+            "result": "corp-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Policy"
+          }
+        ],
+        "tests_failed": 0,
+        "tests_passed": 12,
+        "tests_quantity": 12
+      },
+      "region": "Canada",
+      "tls": {
+        "endpoints": [],
+        "grade": null,
+        "message": "Public-site API use and publication require express Qualys permission plus site-owner permission. A registered SSLLABS_EMAIL secret alone is insufficient.",
+        "state": "permission_required"
+      }
+    },
+    {
+      "group": "owned",
+      "host": "funapps.ca",
+      "name": "FunApps",
+      "observatory": {
+        "algorithm_version": 6,
+        "grade": "B",
+        "history": [
+          {
+            "algorithm_version": null,
+            "grade": "B",
+            "id": 137988631,
+            "scanned_at": "2026-11-29T09:52:40.130Z",
+            "score": 75
+          },
+          {
+            "algorithm_version": null,
+            "grade": "F",
+            "id": 137049700,
+            "scanned_at": "2026-11-23T00:52:46.327Z",
+            "score": 10
+          }
+        ],
+        "raw_sha256": "6b1e23094df83b0009c294755c72bd0aefe18cf07ccf91c80fcbb7521c51891f",
+        "retrieved_at": "2026-12-06T16:35:04Z",
+        "scan_id": 139214481,
+        "scanned_at": "2026-12-06T09:46:59.980Z",
+        "score": 75,
+        "state": "ready",
+        "tests": [
+          {
+            "id": "content-security-policy",
+            "pass": false,
+            "result": "csp-not-implemented",
+            "score_modifier": -25,
+            "title": "Content Security Policy (CSP)"
+          },
+          {
+            "id": "cookies",
+            "pass": null,
+            "result": "cookies-not-found",
+            "score_modifier": 0,
+            "title": "Cookies"
+          },
+          {
+            "id": "cross-origin-embedder-policy",
+            "pass": true,
+            "result": "coep-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Embedder Policy"
+          },
+          {
+            "id": "cross-origin-opener-policy",
+            "pass": true,
+            "result": "coop-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Opener Policy"
+          },
+          {
+            "id": "cross-origin-resource-sharing",
+            "pass": true,
+            "result": "cross-origin-resource-sharing-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Sharing (CORS)"
+          },
+          {
+            "id": "redirection",
+            "pass": true,
+            "result": "redirection-to-https",
+            "score_modifier": 0,
+            "title": "Redirection"
+          },
+          {
+            "id": "referrer-policy",
+            "pass": true,
+            "result": "referrer-policy-private",
+            "score_modifier": 5,
+            "title": "Referrer Policy"
+          },
+          {
+            "id": "strict-transport-security",
+            "pass": true,
+            "result": "hsts-implemented-max-age-at-least-six-months",
+            "score_modifier": 0,
+            "title": "Strict Transport Security (HSTS)"
+          },
+          {
+            "id": "subresource-integrity",
+            "pass": null,
+            "result": "sri-not-implemented-but-all-scripts-loaded-from-secure-origin",
+            "score_modifier": 0,
+            "title": "Subresource Integrity"
+          },
+          {
+            "id": "x-content-type-options",
+            "pass": true,
+            "result": "x-content-type-options-nosniff",
+            "score_modifier": 0,
+            "title": "X-Content-Type-Options"
+          },
+          {
+            "id": "x-frame-options",
+            "pass": true,
+            "result": "x-frame-options-sameorigin-or-deny",
+            "score_modifier": 5,
+            "title": "X-Frame-Options"
+          },
+          {
+            "id": "cross-origin-resource-policy",
+            "pass": null,
+            "result": "corp-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Policy"
+          }
+        ],
+        "tests_failed": 1,
+        "tests_passed": 11,
+        "tests_quantity": 12
+      },
+      "region": "Canada",
+      "tls": {
+        "endpoints": [],
+        "grade": null,
+        "message": "Public-site API use and publication require express Qualys permission plus site-owner permission. A registered SSLLABS_EMAIL secret alone is insufficient.",
+        "state": "permission_required"
+      }
+    },
+    {
+      "group": "owned",
+      "host": "hackme.ca",
+      "name": "HackMe",
+      "observatory": {
+        "algorithm_version": 6,
+        "grade": "F",
+        "history": [
+          {
+            "algorithm_version": null,
+            "grade": "F",
+            "id": 137049701,
+            "scanned_at": "2026-11-23T00:52:48.573Z",
+            "score": 10
+          }
+        ],
+        "raw_sha256": "4cb1bdf0673cdafde699f38be3a188576ba337818b4ab3b83289e15c8500dd00",
+        "retrieved_at": "2026-12-06T16:35:05Z",
+        "scan_id": 139214483,
+        "scanned_at": "2026-12-06T09:47:02.090Z",
+        "score": 10,
+        "state": "ready",
+        "tests": [
+          {
+            "id": "content-security-policy",
+            "pass": false,
+            "result": "csp-not-implemented",
+            "score_modifier": -25,
+            "title": "Content Security Policy (CSP)"
+          },
+          {
+            "id": "cookies",
+            "pass": null,
+            "result": "cookies-not-found",
+            "score_modifier": 0,
+            "title": "Cookies"
+          },
+          {
+            "id": "cross-origin-embedder-policy",
+            "pass": true,
+            "result": "coep-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Embedder Policy"
+          },
+          {
+            "id": "cross-origin-opener-policy",
+            "pass": true,
+            "result": "coop-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Opener Policy"
+          },
+          {
+            "id": "cross-origin-resource-sharing",
+            "pass": true,
+            "result": "cross-origin-resource-sharing-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Sharing (CORS)"
+          },
+          {
+            "id": "redirection",
+            "pass": false,
+            "result": "redirection-missing",
+            "score_modifier": -20,
+            "title": "Redirection"
+          },
+          {
+            "id": "referrer-policy",
+            "pass": null,
+            "result": "referrer-policy-not-implemented",
+            "score_modifier": 0,
+            "title": "Referrer Policy"
+          },
+          {
+            "id": "strict-transport-security",
+            "pass": false,
+            "result": "hsts-not-implemented",
+            "score_modifier": -20,
+            "title": "Strict Transport Security (HSTS)"
+          },
+          {
+            "id": "subresource-integrity",
+            "pass": true,
+            "result": "sri-implemented-and-external-scripts-loaded-securely",
+            "score_modifier": 5,
+            "title": "Subresource Integrity"
+          },
+          {
+            "id": "x-content-type-options",
+            "pass": false,
+            "result": "x-content-type-options-not-implemented",
+            "score_modifier": -5,
+            "title": "X-Content-Type-Options"
+          },
+          {
+            "id": "x-frame-options",
+            "pass": false,
+            "result": "x-frame-options-not-implemented",
+            "score_modifier": -20,
+            "title": "X-Frame-Options"
+          },
+          {
+            "id": "cross-origin-resource-policy",
+            "pass": null,
+            "result": "corp-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Policy"
+          }
+        ],
+        "tests_failed": 5,
+        "tests_passed": 7,
+        "tests_quantity": 12
+      },
+      "region": "Canada",
+      "tls": {
+        "endpoints": [],
+        "grade": null,
+        "message": "Public-site API use and publication require express Qualys permission plus site-owner permission. A registered SSLLABS_EMAIL secret alone is insufficient.",
+        "state": "permission_required"
+      }
+    },
+    {
+      "group": "owned",
+      "host": "superapp.ca",
+      "name": "SuperApp",
+      "observatory": {
+        "algorithm_version": 6,
+        "grade": "F",
+        "history": [
+          {
+            "algorithm_version": null,
+            "grade": "F",
+            "id": 137049707,
+            "scanned_at": "2026-11-23T00:52:50.729Z",
+            "score": 10
+          }
+        ],
+        "raw_sha256": "2b2776305507a619b0a3b430aa9c42b1c8f015cd8912e8d4d00b1cd8f886810e",
+        "retrieved_at": "2026-12-06T16:35:07Z",
+        "scan_id": 139214488,
+        "scanned_at": "2026-12-06T09:47:06.078Z",
+        "score": 10,
+        "state": "ready",
+        "tests": [
+          {
+            "id": "content-security-policy",
+            "pass": false,
+            "result": "csp-not-implemented",
+            "score_modifier": -25,
+            "title": "Content Security Policy (CSP)"
+          },
+          {
+            "id": "cookies",
+            "pass": null,
+            "result": "cookies-not-found",
+            "score_modifier": 0,
+            "title": "Cookies"
+          },
+          {
+            "id": "cross-origin-embedder-policy",
+            "pass": true,
+            "result": "coep-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Embedder Policy"
+          },
+          {
+            "id": "cross-origin-opener-policy",
+            "pass": true,
+            "result": "coop-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Opener Policy"
+          },
+          {
+            "id": "cross-origin-resource-sharing",
+            "pass": true,
+            "result": "cross-origin-resource-sharing-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Sharing (CORS)"
+          },
+          {
+            "id": "redirection",
+            "pass": false,
+            "result": "redirection-missing",
+            "score_modifier": -20,
+            "title": "Redirection"
+          },
+          {
+            "id": "referrer-policy",
+            "pass": null,
+            "result": "referrer-policy-not-implemented",
+            "score_modifier": 0,
+            "title": "Referrer Policy"
+          },
+          {
+            "id": "strict-transport-security",
+            "pass": false,
+            "result": "hsts-invalid-cert",
+            "score_modifier": -20,
+            "title": "Strict Transport Security (HSTS)"
+          },
+          {
+            "id": "subresource-integrity",
+            "pass": null,
+            "result": "sri-not-implemented-but-no-scripts-loaded",
+            "score_modifier": 0,
+            "title": "Subresource Integrity"
+          },
+          {
+            "id": "x-content-type-options",
+            "pass": false,
+            "result": "x-content-type-options-not-implemented",
+            "score_modifier": -5,
+            "title": "X-Content-Type-Options"
+          },
+          {
+            "id": "x-frame-options",
+            "pass": false,
+            "result": "x-frame-options-not-implemented",
+            "score_modifier": -20,
+            "title": "X-Frame-Options"
+          },
+          {
+            "id": "cross-origin-resource-policy",
+            "pass": null,
+            "result": "corp-not-implemented",
+            "score_modifier": 0,
+            "title": "Cross Origin Resource Policy"
+          }
+        ],
+        "tests_failed": 5,
+        "tests_passed": 7,
+        "tests_quantity": 12
+      },
+      "region": "Canada",
+      "tls": {
+        "endpoints": [],
+        "grade": null,
+        "message": "Public-site API use and publication require express Qualys permission plus site-owner permission. A registered SSLLABS_EMAIL secret alone is insufficient.",
+        "state": "permission_required"
+      }
+    },
+    {
+      "group": "government",
+      "host": "www.canada.ca",
+      "name": "Government of Canada",
+      "observatory": {
+        "grade": null,
+        "history": [],
+        "message": "Government assessment requests are disabled after automatic approval review. No cached-only public MDN endpoint was established; no grade is inferred.",
+        "state": "collection_paused",
+        "tests": []
+      },
+      "region": "Federal",
+      "tls": {
+        "endpoints": [],
+        "grade": null,
+        "message": "Public-site API use and publication require express Qualys permission plus site-owner permission. A registered SSLLABS_EMAIL secret alone is insufficient.",
+        "state": "permission_required"
+      }
+    },
+    {
+      "group": "government",
+      "host": "www2.gov.bc.ca",
+      "name": "Government of British Columbia",
+      "observatory": {
+        "grade": null,
+        "history": [],
+        "message": "Government assessment requests are disabled after automatic approval review. No cached-only public MDN endpoint was established; no grade is inferred.",
+        "state": "collection_paused",
+        "tests": []
+      },
+      "region": "British Columbia",
+      "tls": {
+        "endpoints": [],
+        "grade": null,
+        "message": "Public-site API use and publication require express Qualys permission plus site-owner permission. A registered SSLLABS_EMAIL secret alone is insufficient.",
+        "state": "permission_required"
+      }
+    },
+    {
+      "group": "government",
+      "host": "www.ontario.ca",
+      "name": "Government of Ontario",
+      "observatory": {
+        "grade": null,
+        "history": [],
+        "message": "Government assessment requests are disabled after automatic approval review. No cached-only public MDN endpoint was established; no grade is inferred.",
+        "state": "collection_paused",
+        "tests": []
+      },
+      "region": "Ontario",
+      "tls": {
+        "endpoints": [],
+        "grade": null,
+        "message": "Public-site API use and publication require express Qualys permission plus site-owner permission. A registered SSLLABS_EMAIL secret alone is insufficient.",
+        "state": "permission_required"
+      }
+    },
+    {
+      "group": "government",
+      "host": "www.quebec.ca",
+      "name": "Gouvernement du Québec",
+      "observatory": {
+        "grade": null,
+        "history": [],
+        "message": "Government assessment requests are disabled after automatic approval review. No cached-only public MDN endpoint was established; no grade is inferred.",
+        "state": "collection_paused",
+        "tests": []
+      },
+      "region": "Quebec",
+      "tls": {
+        "endpoints": [],
+        "grade": null,
+        "message": "Public-site API use and publication require express Qualys permission plus site-owner permission. A registered SSLLABS_EMAIL secret alone is insufficient.",
+        "state": "permission_required"
+      }
+    },
+    {
+      "group": "government",
+      "host": "www.alberta.ca",
+      "name": "Government of Alberta",
+      "observatory": {
+        "grade": null,
+        "history": [],
+        "message": "Government assessment requests are disabled after automatic approval review. No cached-only public MDN endpoint was established; no grade is inferred.",
+        "state": "collection_paused",
+        "tests": []
+      },
+      "region": "Alberta",
+      "tls": {
+        "endpoints": [],
+        "grade": null,
+        "message": "Public-site API use and publication require express Qualys permission plus site-owner permission. A registered SSLLABS_EMAIL secret alone is insufficient.",
+        "state": "permission_required"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "archive_path": "raw/205cbdd1ec2edb7744b0e9ab439ba910f9a240a8b1e0cdedc88af241163bf337.json",
+      "content_type": "application/json; charset=utf-8",
+      "etag": null,
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at": "2026-12-06T16:34:44Z",
+      "sha256": "205cbdd1ec2edb7744b0e9ab439ba910f9a240a8b1e0cdedc88af241163bf337",
+      "url": "https://observatory-api.mdn.mozilla.net/api/v2/analyze?host=coolcode.ca"
+    },
+    {
+      "archive_path": "raw/4fcc783e85b3a663ceae09ad3ddb8a959101342978f63791747aa24c79e64f86.json",
+      "content_type": "application/json; charset=utf-8",
+      "etag": null,
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at": "2026-12-06T16:34:46Z",
+      "sha256": "4fcc783e85b3a663ceae09ad3ddb8a959101342978f63791747aa24c79e64f86",
+      "url": "https://observatory-api.mdn.mozilla.net/api/v2/analyze?host=jsdyer.github.io"
+    },
+    {
+      "archive_path": "raw/98e8b694caf8983987f29b360324a8f765602448cc57440b8b4e48174ae60fc8.json",
+      "content_type": "application/json; charset=utf-8",
+      "etag": null,
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at": "2026-12-06T16:34:47Z",
+      "sha256": "98e8b694caf8983987f29b360324a8f765602448cc57440b8b4e48174ae60fc8",
+      "url": "https://observatory-api.mdn.mozilla.net/api/v2/analyze?host=liminalhacker.com"
+    },
+    {
+      "archive_path": "raw/adafb72cb66e2036ded3e17d82eb831ff81e59b7aa6831dc4de0d67968e8d2f2.json",
+      "content_type": "application/json; charset=utf-8",
+      "etag": null,
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at": "2026-12-06T16:34:48Z",
+      "sha256": "adafb72cb66e2036ded3e17d82eb831ff81e59b7aa6831dc4de0d67968e8d2f2",
+      "url": "https://observatory-api.mdn.mozilla.net/api/v2/analyze?host=slashaccess.com"
+    },
+    {
+      "archive_path": "raw/a3f05474ee82a47926de6a96490c4f57cfed9cc60aa87c56fa2bddcbc79c462d.json",
+      "content_type": "application/json; charset=utf-8",
+      "etag": null,
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at": "2026-12-06T16:34:49Z",
+      "sha256": "a3f05474ee82a47926de6a96490c4f57cfed9cc60aa87c56fa2bddcbc79c462d",
+      "url": "https://observatory-api.mdn.mozilla.net/api/v2/analyze?host=jsdtechnologies.ca"
+    },
+    {
+      "archive_path": "raw/45dd9489eaf655f5cd0ae8c26595e763188f67022b9c7ceb94563525ed316107.json",
+      "content_type": "application/json; charset=utf-8",
+      "etag": null,
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at": "2026-12-06T16:35:01Z",
+      "sha256": "45dd9489eaf655f5cd0ae8c26595e763188f67022b9c7ceb94563525ed316107",
+      "url": "https://observatory-api.mdn.mozilla.net/api/v2/analyze?host=jeffreydyer.ca"
+    },
+    {
+      "archive_path": "raw/6748a97fe4bdd6ea7dbe67baf64610ce83e0fe4f9ef89a7797afb83268c64ded.json",
+      "content_type": "application/json; charset=utf-8",
+      "etag": null,
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at": "2026-12-06T16:35:02Z",
+      "sha256": "6748a97fe4bdd6ea7dbe67baf64610ce83e0fe4f9ef89a7797afb83268c64ded",
+      "url": "https://observatory-api.mdn.mozilla.net/api/v2/analyze?host=nethush.com"
+    },
+    {
+      "archive_path": "raw/c3b9d7af7e0379a63da5f8cedb25ca763fd4870d5fcb24a3bcb8e566ed113ee4.json",
+      "content_type": "application/json; charset=utf-8",
+      "etag": null,
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at": "2026-12-06T16:35:03Z",
+      "sha256": "c3b9d7af7e0379a63da5f8cedb25ca763fd4870d5fcb24a3bcb8e566ed113ee4",
+      "url": "https://observatory-api.mdn.mozilla.net/api/v2/analyze?host=interweb.international"
+    },
+    {
+      "archive_path": "raw/6b1e23094df83b0009c294755c72bd0aefe18cf07ccf91c80fcbb7521c51891f.json",
+      "content_type": "application/json; charset=utf-8",
+      "etag": null,
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at": "2026-12-06T16:35:04Z",
+      "sha256": "6b1e23094df83b0009c294755c72bd0aefe18cf07ccf91c80fcbb7521c51891f",
+      "url": "https://observatory-api.mdn.mozilla.net/api/v2/analyze?host=funapps.ca"
+    },
+    {
+      "archive_path": "raw/4cb1bdf0673cdafde699f38be3a188576ba337818b4ab3b83289e15c8500dd00.json",
+      "content_type": "application/json; charset=utf-8",
+      "etag": null,
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at": "2026-12-06T16:35:05Z",
+      "sha256": "4cb1bdf0673cdafde699f38be3a188576ba337818b4ab3b83289e15c8500dd00",
+      "url": "https://observatory-api.mdn.mozilla.net/api/v2/analyze?host=hackme.ca"
+    },
+    {
+      "archive_path": "raw/2b2776305507a619b0a3b430aa9c42b1c8f015cd8912e8d4d00b1cd8f886810e.json",
+      "content_type": "application/json; charset=utf-8",
+      "etag": null,
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at": "2026-12-06T16:35:07Z",
+      "sha256": "2b2776305507a619b0a3b430aa9c42b1c8f015cd8912e8d4d00b1cd8f886810e",
+      "url": "https://observatory-api.mdn.mozilla.net/api/v2/analyze?host=superapp.ca"
+    }
+  ],
+  "ssl_labs_messages": []
+}
