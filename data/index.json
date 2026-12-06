@@ -1,11 +1,11 @@
 {
-  "available_count": 10,
-  "capture_count": 4,
-  "captured_at": "2026-11-29T16:30:06Z",
+  "available_count": 11,
+  "capture_count": 5,
+  "captured_at": "2026-12-06T09:47:07Z",
   "config_sha256": "29126d98ccbad59b79bf900d4066d1fd017e800911bfbb526b24501e760bfa2c",
-  "coverage": "12 owned sites enabled, 10 reports available in this capture, 5 selected sites paused. TLS reports remain at SSL Labs.",
+  "coverage": "12 owned sites enabled, 11 reports available in this capture, 5 selected sites paused. TLS reports remain at SSL Labs.",
   "history_url": "./manifest.json",
-  "latest": "history/2026-11-29T163006Z.json",
+  "latest": "history/2026-12-06T094707Z.json",
   "record_count": 17,
   "schema_version": 1,
   "sites": [
@@ -34,9 +34,9 @@
       "tls_state": "permission_required"
     },
     {
-      "grade": null,
+      "grade": "D",
       "host": "jsdtechnologies.ca",
-      "observatory_state": "fetch_failed",
+      "observatory_state": "ready",
       "tls_state": "permission_required"
     },
     {

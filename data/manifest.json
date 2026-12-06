@@ -19,6 +19,11 @@
       "captured_at": "2026-11-29T16:30:06Z",
       "path": "history/2026-11-29T163006Z.json",
       "sha256": "0df3bc07064ef3d7abcd291b7f464f173de012898fa57ee71075a77ea3884d56"
+    },
+    {
+      "captured_at": "2026-12-06T09:47:07Z",
+      "path": "history/2026-12-06T094707Z.json",
+      "sha256": "12523eac5a4edf6bcad28ef1454518363f562b5e7148cd1f800bb9760b19cb0c"
     }
   ],
   "schema_version": 1
