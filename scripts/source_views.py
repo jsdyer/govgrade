@@ -217,7 +217,14 @@ def pagespeed(settings, key, now):
              "rows": [[run["fetchTime"][:19].replace("T", " "), round(score * 100), round(lcp)]]}]
 
 
-READERS = {"crux": ("GOOGLE_WEB_PERF_API_KEY", crux, 7), "pagespeed": ("GOOGLE_WEB_PERF_API_KEY", pagespeed, 7)}
+READERS = {"crux": ("GOOGLE_WEB_PERF_API_KEY", crux), "pagespeed": ("GOOGLE_WEB_PERF_API_KEY", pagespeed)}
+
+def latest_slot(now):
+    """The most recent Sunday 07:43 UTC slot, including manual recovery runs."""
+    slot = now.replace(hour=7, minute=43, second=0, microsecond=0)
+    slot -= timedelta(days=(now.weekday() + 1) % 7)
+    return slot if slot <= now else slot - timedelta(days=7)
+
 
 def main():
     directory = ROOT / "web" / SECTION
@@ -225,16 +232,14 @@ def main():
     destination = directory / "captures"
     destination.mkdir(exist_ok=True)
     now = datetime.now(timezone.utc)
-    for source, (binding, reader, interval) in READERS.items():
+    for source, (binding, reader) in READERS.items():
         target = destination / (source + ".json")
         prior = {}
         if target.exists():
             prior = json.loads(target.read_text())
             last = datetime.fromisoformat(prior["checked"])
-            # On Sunday collect once even when the previous job ran late or a site was just added.
-            scheduled = os.environ.get("GITHUB_EVENT_NAME") == "schedule" and last.date() < now.date()
             unchanged = source != "crux" or prior.get("configured") == sorted(settings["sites"])
-            if unchanged and not scheduled and now - last < timedelta(days=interval):
+            if unchanged and last >= latest_slot(now):
                 print(f"{source}: retained current public capture")
                 continue
         status_path = destination / (source + "-status.json")
@@ -309,6 +314,14 @@ def tables(view, source):
 
 
 def publish_views(site):
+    directory = site / SECTION / "captures"
+    if directory.exists():
+        dates = {}
+        for source in READERS:
+            saved = directory / (source + ".json")
+            if saved.exists():
+                dates[source] = json.loads(saved.read_text())["checked"]
+        (directory / "freshness.json").write_text(json.dumps(dates) + "\n")
     for page in (site / SECTION).rglob("index.html"):
         html = page.read_text()
         for source in READERS:

@@ -77,3 +77,11 @@ class WebPerformance(unittest.TestCase):
         result = {"record": {"key": {"origin": "https://example.ca", "formFactor": "PHONE"}}}
         with patch.object(views, "request", return_value=result):
             self.assertEqual(views.crux({"sites": ["example.ca"]}, "fixture", datetime.now(timezone.utc)), [])
+
+    def test_a_late_last_run_does_not_make_a_weekly_retry_skip_its_slot(self):
+        last = datetime.fromisoformat("2026-12-06T08:03:00+00:00")
+        sunday = datetime.fromisoformat("2026-12-13T07:43:00+00:00")
+        self.assertEqual(views.latest_slot(sunday), sunday)
+        self.assertLess(last, views.latest_slot(sunday))
+        self.assertGreaterEqual(last, views.latest_slot(sunday-views.timedelta(minutes=1)))
+        self.assertEqual(views.latest_slot(sunday+views.timedelta(days=1)), sunday)
