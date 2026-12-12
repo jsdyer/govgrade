@@ -40,3 +40,35 @@ class WebPerformance(unittest.TestCase):
             sub.write_text('<link href="../style.css">')
             fingerprint_assets(stage, './style.css')
             self.assertTrue((sub.parent/sub.read_text().split('"')[1]).is_file())
+
+    def test_federal_discovery_is_site_wide_and_limited_to_public_ca_links(self):
+        parser = views.Departments()
+        parser.feed('<a href="https://ignore.ca/">Navigation</a><table><tbody>'
+                    '<a href="/first">One &amp; <em>Two</em></a><a href="/second">Three</a>'
+                    '<a href="https://visitor:password@bad.ca">No</a><a href="https://bad.ca.com/">No</a>'
+                    '<a href="https://test.gc.ca/a?q=1">Test</a></tbody></table>')
+        self.assertEqual(parser.aliases, {"www.canada.ca": ["One & Two", "Three"], "test.gc.ca": ["Test"]})
+
+    def test_rolling_backfill_keeps_older_records_and_missing_hosts(self):
+        prior = {"checked": "old", "tables": [{"title": "a", "rows": [[n, n+27, 123] for n in range(40)]},
+                                              {"title": "b", "rows": [[1, 28, 900]]}]}
+        incoming = [{"title": "a", "rows": [[n, n+27, 345] for n in range(1, 41)]}]
+        a, b = views.merge_tables(prior, incoming, "new", "crux")
+        self.assertEqual(len(a["rows"]), 41)
+        self.assertEqual(a["rows"][:2], [[0, 27, 123], [1, 28, 345]])
+        self.assertEqual(b["checked"], "old")
+        self.assertEqual(b["rows"], prior["tables"][1]["rows"])
+        prior = {"checked": "old", "tables": [{"title": "lab", "rows": [["day1", 54, 1500]]}]}
+        lab, = views.merge_tables(prior, [{"title": "lab", "rows": [["day1", 64, 1300], ["day2", 68, 1200]]}],
+                                  "new", "pagespeed")
+        self.assertEqual(lab["rows"], [["day1", 64, 1300], ["day2", 68, 1200]])
+
+    def test_request_full_history_and_skip_unavailable_dates(self):
+        period = {"firstDate": {"year": 2026, "month": 1, "day": 1}, "lastDate": {"year": 2026, "month": 1, "day": 28}}
+        result = {"record": {"key": {"origin": "https://example.ca", "formFactor": "PHONE"},
+                             "collectionPeriods": [period] * 10, "metrics": {
+                                 "largest_contentful_paint": {"percentilesTimeseries": {"p75s": [123]*9 + [None]}}}}}
+        with patch.object(views, "request", return_value=result) as req:
+            table, = views.crux({"sites": ["example.ca"]}, "fixture", datetime.now(timezone.utc))
+        self.assertEqual(req.call_args.kwargs["body"]["collectionPeriodCount"], 40)
+        self.assertEqual(len(table["rows"]), 9)

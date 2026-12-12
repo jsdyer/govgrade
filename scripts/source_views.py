@@ -2,11 +2,14 @@
 import json
 import math
 import os
+import re
+import time
+from html.parser import HTMLParser
 from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,14 +93,81 @@ def number(value):
 SECTION = "performance"
 
 
+DIRECTORY = "https://www.canada.ca/en/government/dept.html"
+
+
+class Departments(HTMLParser):
+    """Read only the federal directory table. Never request the listed URLs."""
+    def __init__(self):
+        super().__init__()
+        self.aliases = {}
+        self.in_table = False
+        self.host = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tbody":
+            self.in_table = True
+        if tag == "a" and self.in_table:
+            link = dict(attrs).get("href") or ""
+            if not link or link.startswith("#"):
+                return
+            parts = urlsplit(urljoin(DIRECTORY, link))
+            if (parts.scheme == "https" and parts.hostname == parts.netloc.lower()
+                    and re.fullmatch(r"(?:[a-z0-9][a-z0-9-]{0,62}\.)+ca", parts.hostname or "")):
+                self.host = parts.hostname
+                self.text = []
+
+    def handle_data(self, text):
+        if self.host:
+            self.text.append(text)
+
+    def handle_endtag(self, tag):
+        if tag == "tbody":
+            self.in_table = False
+        if tag == "a" and self.host:
+            name = " ".join("".join(self.text).split())
+            if name and len(name) < 250:
+                self.aliases.setdefault(self.host, []).append(name)
+            self.host = None
+
+
+def discover(prior, now):
+    try:
+        parser = Departments()
+        parser.feed(request(DIRECTORY, xml=True).decode("utf-8"))
+        if 60 <= len(parser.aliases) <= 300:
+            return parser.aliases, now.isoformat(timespec="seconds")
+    except (ValueError, OSError):
+        pass
+    print("::warning::Federal directory unavailable or incomplete. Retained previous names.")
+    return prior.get("aliases", {}), prior.get("directory_checked")
+
+
+def merge_tables(prior, incoming, checked, source):
+    """Keep last-known series through outages. Replace a period only with a verified observation."""
+    tables = {t["title"]: {**t, "checked": t.get("checked", prior["checked"])}
+              for t in prior.get("tables", [])}
+    keys = 2 if source == "crux" else 1
+    for table in incoming:
+        title = table["title"]
+        old = tables.get(title, {}).get("rows", [])
+        rows = {tuple(row[:keys]): row for row in old + table["rows"]}
+        tables[title] = {**table, "rows": sorted(rows.values()), "checked": checked}
+    return list(tables.values())
+
+
 def crux(settings, key, now):
     result = []
+    earliest = 0
     for host in settings["sites"]:
+        # Leave headroom below the CrUX quota, including quick 404 responses.
+        time.sleep(max(0, earliest - time.monotonic()))
+        earliest = time.monotonic() + 0.5
         origin = "https://" + host
         try:
             data = request("https://chromeuxreport.googleapis.com/v1/records:queryHistoryRecord",
                            {"X-Goog-Api-Key": key}, body={"origin": origin, "formFactor": "PHONE",
-                            "metrics": ["largest_contentful_paint"]})
+                            "collectionPeriodCount": 40, "metrics": ["largest_contentful_paint"]})
         except SourceError as exc:
             if str(exc).startswith(("HTTP 404", "HTTP 400")):
                 continue
@@ -111,12 +181,12 @@ def crux(settings, key, now):
         windows = rec["collectionPeriods"]
         values = rec["metrics"]["largest_contentful_paint"]["percentilesTimeseries"]["p75s"]
         rows = []
-        for window, value in list(zip(windows, values, strict=True))[-8:]:
+        for window, value in zip(windows, values, strict=True):
             if value in (None, "NaN"):
                 continue
             first, last = [date(**window[field]).isoformat() for field in ("firstDate", "lastDate")]
             ms = number(value)
-            if ms < 0 or first > last:
+            if ms < 0 or (date.fromisoformat(last) - date.fromisoformat(first)).days != 27:
                 raise SourceError("invalid CrUX observation")
             rows.append([first, last, ms])
         if rows:
@@ -137,7 +207,7 @@ def pagespeed(settings, key, now):
     lcp = number(run["audits"]["largest-contentful-paint"]["numericValue"])
     if not 0 <= score <= 1 or lcp < 0:
         raise SourceError("unexpected Lighthouse metric")
-    return [{"title": "Mobile lab test · " + url, "note": "One Google Lighthouse run under simulated mobile conditions. Scores can vary between runs.",
+    return [{"title": "Mobile lab test · " + url, "note": "Each row is a separate simulated mobile visit. Scores can vary between runs.",
              "headers": ["Test time (UTC)", "Performance score / 100", "Largest Contentful Paint (ms)"],
              "rows": [[run["fetchTime"][:19].replace("T", " "), round(score * 100), round(lcp)]]}]
 
@@ -152,10 +222,14 @@ def main():
     now = datetime.now(timezone.utc)
     for source, (binding, reader, interval) in READERS.items():
         target = destination / (source + ".json")
+        prior = {}
         if target.exists():
             prior = json.loads(target.read_text())
-            if ((source != "crux" or prior.get("origins") == sorted(settings["sites"]))
-                    and now - datetime.fromisoformat(prior["checked"]) < timedelta(days=interval)):
+            last = datetime.fromisoformat(prior["checked"])
+            # On Sunday collect once even when the previous job ran late or a site was just added.
+            scheduled = os.environ.get("GITHUB_EVENT_NAME") == "schedule" and last.date() < now.date()
+            unchanged = source != "crux" or prior.get("configured") == sorted(settings["sites"])
+            if unchanged and not scheduled and now - last < timedelta(days=interval):
                 print(f"{source}: retained current public capture")
                 continue
         status_path = destination / (source + "-status.json")
@@ -167,7 +241,12 @@ def main():
             print(f"::warning::{source}: missing {binding}")
             continue
         try:
-            data = reader(settings, os.environ[binding], now)
+            sites = dict(settings["sites"])
+            if source == "crux":
+                aliases, directory_checked = discover(prior, now)
+                for host, names in aliases.items():
+                    sites.setdefault(host, [names[0] if len(names) == 1 else host, "Federal"])
+            data = reader({**settings, "sites": sites}, os.environ[binding], now)
             if not data or not all(part.get("headers") and part.get("rows") for part in data):
                 raise SourceError("no usable public rows")
         except SourceError as exc:
@@ -182,12 +261,14 @@ def main():
         if error:
             print(f"::warning::{source}: {error}. Last good capture retained.")
             continue
-        record = {"checked": now.isoformat(timespec="seconds"), "source": source, "tables": data}
+        checked = now.isoformat(timespec="seconds")
+        record = {"checked": checked, "source": source, "tables": merge_tables(prior, data, checked, source)}
         if source == "crux":
-            record["origins"] = sorted(settings["sites"])
-            if target.exists() and len(data) < len(prior["tables"]) * 0.75:
-                print("::warning::Incomplete CrUX collection. Keeping previous measurements.")
-                continue
+            record["configured"] = sorted(settings["sites"])
+            record["origins"] = sorted(sites)
+            record["sites"] = {**prior.get("sites", {}), **sites}
+            record["aliases"] = aliases
+            record["directory_checked"] = directory_checked
         pending = target.with_suffix(".tmp")
         pending.write_text(json.dumps(record, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
         pending.replace(target)
@@ -212,7 +293,7 @@ def tables(view, source):
         for header in table["headers"]:
             text.append(f'<th scope="col">{escape(header)}</th>')
         text.append("</tr></thead><tbody>")
-        for row in table["rows"]:
+        for row in reversed(table["rows"]):
             text.append("<tr>")
             for i, value in enumerate(row):
                 label = escape(str(value)) if value is not None else "Unavailable"
