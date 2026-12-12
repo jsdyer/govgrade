@@ -92,15 +92,19 @@ SECTION = "performance"
 
 def crux(settings, key, now):
     result = []
-    for origin in settings["origins"]:
+    for host in settings["sites"]:
+        origin = "https://" + host
         try:
             data = request("https://chromeuxreport.googleapis.com/v1/records:queryHistoryRecord",
                            {"X-Goog-Api-Key": key}, body={"origin": origin, "formFactor": "PHONE",
                             "metrics": ["largest_contentful_paint"]})
         except SourceError as exc:
-            if str(exc).startswith("HTTP 404"):
+            if str(exc).startswith(("HTTP 404", "HTTP 400")):
                 continue
-            raise
+            if str(exc).startswith(("HTTP 401", "HTTP 403", "HTTP 429")):
+                raise
+            print(f"::warning::CrUX temporary failure for {host}")
+            continue
         rec = data["record"]
         if rec["key"]["origin"].rstrip("/") != origin.rstrip("/") or rec["key"]["formFactor"] != "PHONE":
             raise SourceError("unexpected CrUX origin or device")
@@ -150,7 +154,8 @@ def main():
         target = destination / (source + ".json")
         if target.exists():
             prior = json.loads(target.read_text())
-            if now - datetime.fromisoformat(prior["checked"]) < timedelta(days=interval):
+            if ((source != "crux" or prior.get("origins") == sorted(settings["sites"]))
+                    and now - datetime.fromisoformat(prior["checked"]) < timedelta(days=interval)):
                 print(f"{source}: retained current public capture")
                 continue
         status_path = destination / (source + "-status.json")
@@ -178,6 +183,11 @@ def main():
             print(f"::warning::{source}: {error}. Last good capture retained.")
             continue
         record = {"checked": now.isoformat(timespec="seconds"), "source": source, "tables": data}
+        if source == "crux":
+            record["origins"] = sorted(settings["sites"])
+            if target.exists() and len(data) < len(prior["tables"]) * 0.75:
+                print("::warning::Incomplete CrUX collection. Keeping previous measurements.")
+                continue
         pending = target.with_suffix(".tmp")
         pending.write_text(json.dumps(record, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
         pending.replace(target)

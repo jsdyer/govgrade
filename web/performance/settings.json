@@ -1,8 +1,201 @@
 {
-  "origins": [
-    "https://www.canada.ca",
-    "https://weather.gc.ca",
-    "https://www.statcan.gc.ca"
-  ],
+  "sites": {
+    "www.canada.ca": [
+      "Government of Canada",
+      "Federal"
+    ],
+    "weather.gc.ca": [
+      "Weather Canada",
+      "Federal"
+    ],
+    "www.statcan.gc.ca": [
+      "Statistics Canada",
+      "Federal"
+    ],
+    "www150.statcan.gc.ca": [
+      "Statistics Canada publications",
+      "Federal"
+    ],
+    "www.bankofcanada.ca": [
+      "Bank of Canada",
+      "Federal"
+    ],
+    "www.revenuquebec.ca": [
+      "Revenu Québec",
+      "Public services"
+    ],
+    "www.jobbank.gc.ca": [
+      "Job Bank",
+      "Federal"
+    ],
+    "www.canadapost-postescanada.ca": [
+      "Canada Post",
+      "Federal"
+    ],
+    "parks.canada.ca": [
+      "Parks Canada",
+      "Federal"
+    ],
+    "www.cic.gc.ca": [
+      "Immigration Canada",
+      "Federal"
+    ],
+    "www.cbsa-asfc.gc.ca": [
+      "Canada Border Services Agency",
+      "Federal"
+    ],
+    "www.cmhc-schl.gc.ca": [
+      "CMHC",
+      "Federal"
+    ],
+    "www.parl.ca": [
+      "Parliament of Canada",
+      "Federal"
+    ],
+    "www.elections.ca": [
+      "Elections Canada",
+      "Federal"
+    ],
+    "www.rcmp-grc.gc.ca": [
+      "RCMP",
+      "Federal"
+    ],
+    "www2.gov.bc.ca": [
+      "British Columbia",
+      "Provinces and territories"
+    ],
+    "www.alberta.ca": [
+      "Alberta",
+      "Provinces and territories"
+    ],
+    "www.saskatchewan.ca": [
+      "Saskatchewan",
+      "Provinces and territories"
+    ],
+    "www.gov.mb.ca": [
+      "Manitoba",
+      "Provinces and territories"
+    ],
+    "www.ontario.ca": [
+      "Ontario",
+      "Provinces and territories"
+    ],
+    "www.quebec.ca": [
+      "Québec",
+      "Provinces and territories"
+    ],
+    "www.gnb.ca": [
+      "New Brunswick",
+      "Provinces and territories"
+    ],
+    "novascotia.ca": [
+      "Nova Scotia",
+      "Provinces and territories"
+    ],
+    "www.princeedwardisland.ca": [
+      "Prince Edward Island",
+      "Provinces and territories"
+    ],
+    "www.gov.nl.ca": [
+      "Newfoundland and Labrador",
+      "Provinces and territories"
+    ],
+    "yukon.ca": [
+      "Yukon",
+      "Provinces and territories"
+    ],
+    "www.gov.nt.ca": [
+      "Northwest Territories",
+      "Provinces and territories"
+    ],
+    "www.gov.nu.ca": [
+      "Nunavut",
+      "Provinces and territories"
+    ],
+    "vancouver.ca": [
+      "Vancouver",
+      "Cities"
+    ],
+    "www.surrey.ca": [
+      "Surrey",
+      "Cities"
+    ],
+    "www.tol.ca": [
+      "Township of Langley",
+      "Cities"
+    ],
+    "www.victoria.ca": [
+      "Victoria",
+      "Cities"
+    ],
+    "www.calgary.ca": [
+      "Calgary",
+      "Cities"
+    ],
+    "www.edmonton.ca": [
+      "Edmonton",
+      "Cities"
+    ],
+    "www.saskatoon.ca": [
+      "Saskatoon",
+      "Cities"
+    ],
+    "www.winnipeg.ca": [
+      "Winnipeg",
+      "Cities"
+    ],
+    "www.toronto.ca": [
+      "Toronto",
+      "Cities"
+    ],
+    "ottawa.ca": [
+      "Ottawa",
+      "Cities"
+    ],
+    "montreal.ca": [
+      "Montréal",
+      "Cities"
+    ],
+    "www.ville.quebec.qc.ca": [
+      "Québec City",
+      "Cities"
+    ],
+    "www.halifax.ca": [
+      "Halifax",
+      "Cities"
+    ],
+    "www.stjohns.ca": [
+      "St. John’s",
+      "Cities"
+    ],
+    "www.translink.ca": [
+      "TransLink",
+      "Public services"
+    ],
+    "www.ttc.ca": [
+      "Toronto Transit Commission",
+      "Public services"
+    ],
+    "www.bchydro.com": [
+      "BC Hydro",
+      "Public services"
+    ],
+    "www.icbc.com": [
+      "ICBC",
+      "Public services"
+    ],
+    "www.healthlinkbc.ca": [
+      "HealthLink BC",
+      "Public services"
+    ],
+    "www.bcferries.com": [
+      "BC Ferries",
+      "Public services"
+    ],
+    "www.hydroquebec.com": [
+      "Hydro-Québec",
+      "Public services"
+    ]
+  },
   "lab_url": "https://coolcode.ca/"
 }

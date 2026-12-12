@@ -23,6 +23,11 @@ def fingerprint_assets(stage, page):
             text=other.read_text();replaced=text.replace('./'+name,'./'+versioned)
             if text!=replaced:other.write_text(replaced)
         page=page.replace('./'+name,'./'+versioned)
+        for subpage in stage.glob('*/**/*.html'):
+            original=subpage.read_text()
+            changed=original.replace('../'+name,'../'+versioned)
+            if changed!=original:
+                subpage.write_text(changed)
     return page
 
 
