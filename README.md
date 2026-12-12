@@ -4,7 +4,7 @@ Gov Grade shows dated security-header and TLS assessments of the developer’s o
 
 <!-- coolcode:guide -->
 Choose coolcode.ca and switch the capture date to compare weekly reports. The public archive covers Jeffrey Dyer’s domains. A parked domain can have a grade if its server responds. Government entries are placeholders. A saved MDN report for another site can be compared privately in the current tab. Imports never enter the public archive.
-In Web performance, search Canadian agencies or enter a public web address and press Check. Check another site to compare real phone loading times over matching 28-day periods. Live results stay in this tab. Save site keeps a shortcut on this device.
+In Web performance, sort by Biggest speedups or Biggest slowdowns to find changes over 4, 12 or 24 weeks. Tap the chart or move its slider to compare the same dates. Search Canadian agencies or enter a public web address and press Check. Check another site to compare real phone loading times over matching 28-day periods. Live results stay in this tab. Save site keeps a shortcut on this device.
 <!-- /coolcode:guide -->
 
 ## Actual coverage and limitations
@@ -83,6 +83,8 @@ The separate schedule guard remains a mitigation, not a scheduling guarantee. Th
 Open [Web performance](https://coolcode.ca/govgrade/performance/) to compare real phone visits. A point shows the 75th percentile of Largest Contentful Paint across a site with the same protocol and hostname. Multiple departments may share one site. The last eight periods, last 20 or full history are available. Select a second site to see the latest common period. Gaps indicate missing measurements. The lab history shows separate simulated Lighthouse tests for the configured URL.
 
 The weekly build reads GOOGLE_WEB_PERF_API_KEY from GitHub Actions. It requests up to [40 overlapping 28-day periods](https://developer.chrome.com/docs/crux/history-api) per site, deduplicates both date boundaries and keeps older measurements in `web/performance/captures/`. Lab tests are keyed by URL and UTC timestamp. A failed request leaves prior data available. The directory can list sites with no eligible phone visits.
+The change rankings use the latest complete 28-day window in the saved directory. They include only sites measured in that window and in the corresponding window 4, 12 or 24 weeks earlier. The chosen group and department filter apply before counting comparable sites. A change can reflect different visitors, devices or pages. It cannot identify a cause. Live queries do not enter the rankings.
+
 ### Visitor lookups
 
 Typing and opening a saved shortcut filter locally. The **Check** button sends just the origin (for example, `https://www.canada.ca`) to the CoolCode visitor Worker, which looks up published Chrome UX Report measurements at Google. It never visits the entered site. Credentials, IP addresses and explicit ports are rejected. Paths, query strings and fragments are excluded. Google’s external CrUX link receives the origin. The separate PageSpeed link also includes the path, with the query and fragment removed.

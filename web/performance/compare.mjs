@@ -1,4 +1,4 @@
-import {googleHistory, pairedRows, publicPage, siteKey, liveTable, lookupIssue} from './history.mjs';
+import {savedChanges, googleHistory, pairedRows, publicPage, siteKey, liveTable, lookupIssue} from './history.mjs';
 
 const $ = id => document.getElementById(id);
 const query = $('site-search'), filter = $('level'), list = $('sites'), result = $('summary');
@@ -121,6 +121,34 @@ function draw(rows, name, other){
     }
   }
   box.append(chart,node('small','Shorter is faster. Each date ends a 28-day period. Periods overlap. Gaps mean a measurement is missing.'));
+  const cursor=svg('line',{y1:12,y2:147,stroke:'#374851','stroke-width':1.3,'stroke-dasharray':'3 3'});
+  chart.append(cursor);
+  const scrub=node('input',''),reading=node('output','','point-readout');
+  scrub.type='range'; scrub.min='0';scrub.max=String(rows.length-1);
+  scrub.value=scrub.max;
+  scrub.setAttribute('aria-label','Inspect a period on the chart');
+  const read=()=>{
+    const [,end,a,b]=rows[Number(scrub.value)];
+    const ms=v=>v==null?'no measurement':v.toLocaleString('en-CA')+' ms';
+    cursor.setAttribute('x1',x(end));cursor.setAttribute('x2',x(end));
+    const text=end+' · '+(other?name+' ':'')+ms(a)+(other?' · '+other+' '+ms(b):'');
+    reading.textContent=text;
+    scrub.setAttribute('aria-valuetext',text);
+  };
+  scrub.oninput=read;
+  function inspect(event){
+    const m=chart.getScreenCTM(); if(!m)return;
+    const pos=(event.clientX-m.e)/m.a;
+    let nearest=0;
+    for(let i=1;i<rows.length;i++)
+      if(Math.abs(x(rows[i][1])-pos)<Math.abs(x(rows[nearest][1])-pos))nearest=i;
+    scrub.value=String(nearest); read();
+  }
+  chart.onclick=inspect;
+  chart.onpointermove=e=>{if(e.pointerType==='mouse')inspect(e);};
+  box.append(reading);
+  if(rows.length>1)box.append(scrub);
+  read();
   const details=node('details',''),values=node('ol','','history');
   details.append(node('summary','Exact times in milliseconds ('+rows.length+' periods)'));
   for(const [first,last,a,b] of [...rows].reverse()){
@@ -146,7 +174,11 @@ async function start(){
   const measurement=h=>live.get(h)??directory.get(h);
   const label=h=>sites[h]?.[0]??h;
   const latest=h=>measurement(h)?.rows.at(-1)[2]??Infinity;
+  const order=$('order'), apart=$('apart');
+  const offsets=new Map();
   const params=new URLSearchParams(location.search);
+  if(['faster','slower'].includes(params.get('order')))order.value=params.get('order');
+  if(['4','12','24'].includes(params.get('apart')))apart.value=params.get('apart');
   let selected=params.get('site');
   if(!hosts.includes(selected)) selected=hosts.includes('weather.gc.ca')?'weather.gc.ca':hosts[0];
   let other=params.get('with')??'';
@@ -183,6 +215,9 @@ async function start(){
       if(canShare && val) url.searchParams.set(key,val);
       else url.searchParams.delete(key);
     }
+    const moving=canShare && !$('movement').hidden;
+    if(moving){url.searchParams.set('order',order.value);url.searchParams.set('apart',apart.value);}
+    else {url.searchParams.delete('order');url.searchParams.delete('apart');}
     if(url.href!==location.href)history.replaceState(null,'',url);
     const table=measurement(selected);
     if(!table){$('trend').replaceChildren();return;}
@@ -239,15 +274,30 @@ async function start(){
 
   versus.onchange=()=>{other=versus.value;notice.textContent='';trend();};
   periods.onchange=trend;
-  function render(){
+  function render(resetSelection=false){
     resetCheck();
     const raw=query.value.trim(),url=publicPage(raw);
     $('select-site').classList.toggle('by-origin',!!url);
     const term=simplify(raw);
     const matchingName=h=>(aliases[h]??[]).find(a=>term&&simplify(a).includes(term));
-    const visible=hosts.filter(h=>(url?h===siteKey(url):(!filter.value||sites[h][1]===filter.value)&&
+    let visible=hosts.filter(h=>(url?h===siteKey(url):(!filter.value||sites[h][1]===filter.value)&&
       (simplify(label(h)+' '+h).includes(term)||matchingName(h))));
-    if($('order').value==='time')visible.sort((a,b)=>latest(a)-latest(b));
+    const moving=!url&&['faster','slower'].includes(order.value);
+    $('movement').hidden=!moving;
+    let shifts;
+    if(moving){
+      const key=Number(apart.value), direction=order.value==='faster'?-1:1;
+      if(!offsets.has(key))offsets.set(key,savedChanges(report.tables,key));
+      const {deltas,from,to}=offsets.get(key);
+      shifts=deltas;
+      const available=visible.filter(h=>shifts.has(h));
+      visible=available.filter(h=>direction*shifts.get(h).delta>0)
+        .sort((a,b)=>direction*(shifts.get(b).delta-shifts.get(a).delta));
+      $('changes').textContent=available.length
+        ? visible.length+' of '+available.length+' matched sites got '+order.value+'. Compare 28-day periods ending '+from+' and '+to+'.'
+        : 'No saved pairs for these filters. Try a shorter interval or a different group.';
+      if(resetSelection)selected=visible[0];
+    }else if(!url&&order.value==='time')visible.sort((a,b)=>latest(a)-latest(b));
     if(url && live.has(siteKey(url)))selected=siteKey(url);
     else if(!visible.includes(selected))selected=visible[0];
     const count=visible.filter(h=>directory.has(h)).length;
@@ -255,6 +305,7 @@ async function start(){
       visible.length?(visible.length===1?(count?'1 site has saved phone data.':'No saved phone data for this site.'):
         count+' of '+visible.length+' sites have saved phone data.')+' Directory checked '+report.checked.slice(0,10)+' UTC.':
       url?'':'No matching Canadian sites.';
+    $('size').hidden=moving;
     list.replaceChildren();
     list.hidden=!visible.length;
     for(const h of visible){
@@ -262,8 +313,14 @@ async function start(){
       entry.type='button';
       entry.setAttribute('aria-pressed',String(h===selected));
       const name=node('span',matchingName(h)||label(h));
-      name.append(node('small',h+(live.has(h)?' · live':'')));
-      entry.append(name,node('strong',measurement(h)?seconds(latest(h)):'No data'));
+      if(moving){
+        const {before,after,delta}=shifts.get(h);
+        name.append(node('small',h),node('small',before+' → '+after+' ms'));
+        entry.append(name,node('strong',(delta<0?'−':'+')+Math.abs(delta)+' ms',order.value));
+      } else {
+        name.append(node('small',h+(live.has(h)?' · live':'')));
+        entry.append(name,node('strong',measurement(h)?seconds(latest(h)):'No data'));
+      }
       entry.onclick=()=>{
         resetCheck();
         selected=h;
@@ -276,6 +333,8 @@ async function start(){
       result.replaceChildren();
       const page=url || (selected&&publicPage(selected));
       suggest(page);
+      $('live-options').hidden=!page;
+      $('live-options').open=!!url || (!!page && !measurement(selected));
       check.hidden=!page;
       check.textContent=page?'Check '+siteKey(page)+' here':'Check phone history';
       check.onclick=page?()=>lookup(page.origin):null;
@@ -310,9 +369,10 @@ async function start(){
     const active=list.querySelector('[aria-pressed=true]');
     if(active)list.scrollTop=active.offsetTop-list.clientHeight/2+active.offsetHeight/2;
   }
-  query.oninput=filter.onchange=$('order').onchange=render;
+  query.oninput=filter.onchange=()=>render();
+  order.onchange=apart.onchange=()=>render(true);
   $('select-site').onsubmit=e=>{e.preventDefault();render();};
-  $('clear').onclick=()=>{query.value='';filter.value='';other='';render();query.focus();};
+  $('clear').onclick=()=>{order.value='name';query.value='';filter.value='';other='';render();query.focus();};
   $('clear-live').onclick=()=>{
     live.clear();
     choices();

@@ -78,3 +78,21 @@ export function lookupIssue(status, retry) {
   }
   return 'Live history is unavailable. Browse the saved directory or open Google’s phone history above.';
 }
+
+// Keep a single calendar anchor even as people narrow the list by department.
+// Only compare complete 28-day windows with the same offset between both ends.
+export function savedChanges(tables,weeks){
+  const shift=weeks*7*86400000;
+  const valid=r=>Number.isFinite(r[2]) && r[2]>=0 && day(r[1])-day(r[0])===27*86400000;
+  let end=-Infinity;
+  for(const t of tables)for(const r of t.rows)if(valid(r))end=Math.max(end,day(r[1]));
+  const deltas=new Map();
+  if(!Number.isFinite(end)||![4,12,24].includes(weeks))return {deltas};
+  for(const t of tables){
+    const current=t.rows.find(r=>valid(r)&&day(r[1])===end);
+    const prior=t.rows.find(r=>valid(r)&&day(r[1])===end-shift);
+    if(current&&prior)deltas.set(t.title,{before:prior[2],after:current[2],delta:current[2]-prior[2]});
+  }
+  const stamp=t=>new Date(t).toISOString().slice(0,10);
+  return {from:stamp(end-shift),to:stamp(end),deltas};
+}

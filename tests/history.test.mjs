@@ -53,3 +53,16 @@ test('Failure messages offer useful alternatives and ignore arbitrary retry text
   assert.doesNotMatch(lookupIssue(429,'evil'),/evil/);
   assert.match(lookupIssue(503),/saved directory/);
 });
+
+import {savedChanges} from '../web/performance/history.mjs';
+test('saved movement only compares matching windows at the same cutoff',()=>{
+ const now=['2026-01-29','2026-02-25',1300], earlier=['2026-01-01','2026-01-28',2000];
+ const tables=[{title:'one',rows:[earlier,now]},{title:'stale',rows:[earlier]},
+   {title:'incomplete',rows:[['2026-01-02','2026-01-28',500],now]},
+   {title:'unmatched',rows:[['2025-12-25','2026-01-21',50],now]}];
+ const {from,to,deltas}=savedChanges(tables,4);
+ assert.deepEqual([from,to],['2026-01-28','2026-02-25']);
+ assert.deepEqual([...deltas],[['one',{before:2000,after:1300,delta:-700}]]);
+ assert.equal(savedChanges(tables,12).deltas.size,0);
+ assert.equal(savedChanges([],4).deltas.size,0);
+});

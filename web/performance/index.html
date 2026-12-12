@@ -3,21 +3,25 @@
 <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="compare.css"><script type="module" src="compare.mjs"></script><script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
 </head><body><header><div class="masthead"><a class="brand" href="https://coolcode.ca/"><span class="brandmark">cc</span> CoolCode <span class="muted">/ Gov Grade</span></a><nav class="header-links" aria-label="Related"><a href="https://coolcode.ca/atip/">ATIP Records Explorer ↗</a><a href="../#compare">Compare a saved report</a><a href="../#method">Method & sources</a></nav></div></header>
 <nav class="tool-views" aria-label="Tool views"><a href="../">Website reports</a><a href="./" aria-current="page">Web performance</a></nav><main class="source-view" id="main"><h1>How fast do public sites load?</h1>
-<p>Browse Canadian services or enter a public website anywhere in the world. Check two sites to compare their phone loading times.</p>
+<p>Browse Canadian services or enter a public website anywhere in the world. Choose a second site to compare phone loading times, or sort by the biggest changes.</p>
 <form id="select-site">
 <label>Department, site or public URL<input type="search" id="site-search" placeholder="Try Parks Canada, Halifax or a URL" autocomplete="off" spellcheck="false" autocapitalize="none"></label>
 <label>Show<select id="level"><option value="">All Canadian sites</option></select></label>
-<label>Sort by<select id="order"><option value="name">Name</option><option value="time">Fastest first</option></select></label>
+<label>Sort by<select id="order"><option value="name">Name</option><option value="time">Fastest first</option><option value="faster">Biggest speedups</option><option value="slower">Biggest slowdowns</option></select></label>
 <button type="button" id="clear">Clear</button>
 </form>
+<details id="live-options"><summary>Live check, Google links and saved shortcut</summary>
 <div class="external"><button id="live-check" type="button" aria-describedby="lookup-privacy" hidden>Check phone history</button>
 <a id="crux-link" hidden target="_blank" rel="noreferrer noopener"></a>
 <a id="lab-link" hidden target="_blank" rel="noreferrer noopener"></a>
 <button id="pin" type="button" hidden>Save site</button></div>
-<small id="lookup-privacy">Typing filters locally. Checking phone history sends only the site’s protocol and hostname to CoolCode and Google. PageSpeed also receives the path when opened. Save site keeps a shortcut on this device only. Checking or saving an address does not add it to weekly updates.</small>
+<small id="lookup-privacy">Typing filters locally. Checking phone history sends only the site’s protocol and hostname to CoolCode and Google. PageSpeed also receives the path when opened. Save site keeps a shortcut on this device only. Checking or saving an address does not add it to weekly updates.</small></details>
 <p id="live-status" role="status"></p>
 <div id="recent" hidden><strong>Checked in this tab</strong><div id="live-sites" role="group" aria-label="Live sites"></div><button type="button" id="clear-live">Clear live results</button></div>
 <div id="shortlist" aria-label="My saved sites" role="group"></div>
+<div id="movement" hidden>
+<label>Compare saved periods <select id="apart"><option value="4">4 weeks apart</option><option value="12">12 weeks apart</option><option value="24">24 weeks apart</option></select></label>
+<span id="changes" role="status"></span></div>
 <p id="size" role="status">Loading phone history…</p>
 <div class="browse"><div id="sites" role="group" aria-label="Public websites"></div><section id="reading">
 <div id="summary" aria-live="polite"></div>
