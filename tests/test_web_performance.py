@@ -72,3 +72,8 @@ class WebPerformance(unittest.TestCase):
             table, = views.crux({"sites": ["example.ca"]}, "fixture", datetime.now(timezone.utc))
         self.assertEqual(req.call_args.kwargs["body"]["collectionPeriodCount"], 40)
         self.assertEqual(len(table["rows"]), 9)
+
+    def test_valid_origin_without_phone_metric_has_no_reading(self):
+        result = {"record": {"key": {"origin": "https://example.ca", "formFactor": "PHONE"}}}
+        with patch.object(views, "request", return_value=result):
+            self.assertEqual(views.crux({"sites": ["example.ca"]}, "fixture", datetime.now(timezone.utc)), [])

@@ -175,23 +175,28 @@ def crux(settings, key, now):
                 raise
             print(f"::warning::CrUX temporary failure for {host}")
             continue
-        rec = data["record"]
-        if rec["key"]["origin"].rstrip("/") != origin.rstrip("/") or rec["key"]["formFactor"] != "PHONE":
-            raise SourceError("unexpected CrUX origin or device")
-        windows = rec["collectionPeriods"]
-        values = rec["metrics"]["largest_contentful_paint"]["percentilesTimeseries"]["p75s"]
-        rows = []
-        for window, value in zip(windows, values, strict=True):
-            if value in (None, "NaN"):
+        try:
+            rec = data["record"]
+            if rec["key"]["origin"].rstrip("/") != origin.rstrip("/") or rec["key"]["formFactor"] != "PHONE":
+                raise SourceError("unexpected CrUX origin or device")
+            if "largest_contentful_paint" not in (rec.get("metrics") or {}):
                 continue
-            first, last = [date(**window[field]).isoformat() for field in ("firstDate", "lastDate")]
-            ms = number(value)
-            if ms < 0 or (date.fromisoformat(last) - date.fromisoformat(first)).days != 27:
-                raise SourceError("invalid CrUX observation")
-            rows.append([first, last, ms])
-        if rows:
-            result.append({"title": origin.removeprefix("https://"), "note": "Phone visits, 75th percentile. Each row covers an overlapping 28-day period.",
-                           "headers": ["From", "Through", "Largest Contentful Paint (ms)"], "rows": rows})
+            windows = rec["collectionPeriods"]
+            values = rec["metrics"]["largest_contentful_paint"]["percentilesTimeseries"]["p75s"]
+            rows = []
+            for window, value in zip(windows, values, strict=True):
+                if value in (None, "NaN"):
+                    continue
+                first, last = [date(**window[field]).isoformat() for field in ("firstDate", "lastDate")]
+                ms = number(value)
+                if ms < 0 or (date.fromisoformat(last) - date.fromisoformat(first)).days != 27:
+                    raise SourceError("invalid CrUX observation")
+                rows.append([first, last, ms])
+            if rows:
+                result.append({"title": origin.removeprefix("https://"), "note": "Phone visits, 75th percentile. Each row covers an overlapping 28-day period.",
+                               "headers": ["From", "Through", "Largest Contentful Paint (ms)"], "rows": rows})
+        except (ValueError, KeyError, TypeError, IndexError, AttributeError):
+            print(f"::warning::Skipped an incomplete CrUX series for {host}. Prior dates retained.")
     return result
 
 
