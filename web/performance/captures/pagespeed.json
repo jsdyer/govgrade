@@ -1,0 +1,22 @@
+{
+  "checked": "2026-12-12T03:11:06+00:00",
+  "source": "pagespeed",
+  "tables": [
+    {
+      "title": "Mobile lab test · https://coolcode.ca/",
+      "note": "One Google Lighthouse run under simulated mobile conditions. Scores can vary between runs.",
+      "headers": [
+        "Test time (UTC)",
+        "Performance score / 100",
+        "Largest Contentful Paint (ms)"
+      ],
+      "rows": [
+        [
+          "2026-12-12 03:11:07",
+          80,
+          2101
+        ]
+      ]
+    }
+  ]
+}
