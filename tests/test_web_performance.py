@@ -27,3 +27,16 @@ class WebPerformance(unittest.TestCase):
         with patch.object(views, "request", return_value={"lighthouseResult": run}):
             with self.assertRaises(views.SourceError):
                 views.pagespeed({"lab_url": url}, "fixture", datetime.now(timezone.utc))
+
+    def test_style_reference_in_nested_performance_page(self):
+        import tempfile
+        from build import fingerprint_assets
+        with tempfile.TemporaryDirectory() as tmp:
+            stage = Path(tmp)
+            for name in ('model.mjs', 'shared.mjs', 'app.mjs', 'style.css'):
+                (stage/name).write_text('')
+            sub = stage/'performance/index.html'
+            sub.parent.mkdir()
+            sub.write_text('<link href="../style.css">')
+            fingerprint_assets(stage, './style.css')
+            self.assertTrue((sub.parent/sub.read_text().split('"')[1]).is_file())

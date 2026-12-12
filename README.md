@@ -4,7 +4,7 @@ A static, dated evidence viewer for security-header and TLS provider assessments
 
 <!-- coolcode:guide -->
 Choose coolcode.ca and switch the capture date to compare weekly reports. The public archive covers Jeffrey Dyer’s domains. A parked domain can have a grade if its server responds. Government entries are placeholders. A saved MDN report for another site can be compared privately in the current tab. Imports never enter the public archive.
-Use Web performance to compare real visits to Canadian public websites with a separately labelled Lighthouse lab test.
+In Web performance, search Canadian sites by name, filter by government level or sort by phone loading time. Enter another public URL to open a separate Google PageSpeed test.
 <!-- /coolcode:guide -->
 
 ## Actual coverage and limitations
@@ -80,6 +80,6 @@ The separate schedule guard remains a mitigation, not a scheduling guarantee. Th
 
 ## Web performance
 
-Open [Web performance](https://coolcode.ca/govgrade/performance/) in the navigation. See how quickly pages load on Canadian public websites. Google’s Chrome UX Report measures real phone visits. The Lighthouse check is a separate mobile lab test.
+Open [Web performance](https://coolcode.ca/govgrade/performance/) in the navigation. The directory includes governments, cities and public services. Compare the 75th percentile of Largest Contentful Paint across overlapping 28-day periods. A blank result means no history was returned. Typing filters locally. Only the explicit PageSpeed link passes the public URL to Google, without query strings or fragments. Google’s Chrome UX Report measures real phone visits. The Lighthouse check is a separate mobile lab test.
 
 The trusted main build reads these GitHub Actions secrets: GOOGLE_WEB_PERF_API_KEY (CrUX History and PageSpeed Insights). Edit `web/performance/settings.json` to configure the selection. Run `python scripts/source_views.py` to refresh due series locally or dispatch the Pages workflow. The collector validates each source independently and retains its most recent successful public tables in `web/performance/captures/`. Each capture includes a check time, units, period labels and source identity for reuse. All API requests run on the server.
