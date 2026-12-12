@@ -32,7 +32,17 @@ def request(url, headers=None, params=None, body=None, xml=False):
         with build_opener(NoRedirect).open(Request(url, headers=headers, data=data), timeout=75) as response:
             raw = response.read(6_000_001)
     except HTTPError as exc:
-        raise SourceError(f"HTTP {exc.code}") from None
+        # Emit only documented Google error codes. Error bodies can contain request details.
+        try:
+            failure = json.load(exc)["error"]
+            reasons = [str(item.get("reason", "")) for item in failure.get("details", []) + failure.get("errors", [])]
+        except (ValueError, KeyError, TypeError, AttributeError):
+            reasons = []
+        allowed = {"API_KEY_SERVICE_BLOCKED", "API_KEY_HTTP_REFERRER_BLOCKED", "API_KEY_IP_ADDRESS_BLOCKED",
+                   "API_KEY_INVALID", "SERVICE_DISABLED", "accessNotConfigured", "dailyLimitExceeded",
+                   "rateLimitExceeded", "quotaExceeded"}
+        detail = next((reason for reason in reasons if reason in allowed), "")
+        raise SourceError(f"HTTP {exc.code}" + (" · " + detail if detail else "")) from None
     except (OSError, URLError):
         raise SourceError("connection unavailable") from None
     if not raw or len(raw) > 6_000_000:
@@ -67,7 +77,7 @@ def crux(settings, key, now):
                            {"X-Goog-Api-Key": key}, body={"origin": origin, "formFactor": "PHONE",
                             "metrics": ["largest_contentful_paint"]})
         except SourceError as exc:
-            if str(exc) == "HTTP 404":
+            if str(exc).startswith("HTTP 404"):
                 continue
             raise
         rec = data["record"]
@@ -92,8 +102,9 @@ def crux(settings, key, now):
 
 def pagespeed(settings, key, now):
     url = settings["lab_url"]
-    raw = request("https://www.googleapis.com/pagespeedonline/v5/runPagespeed", {"X-Goog-Api-Key": key},
-                  {"url": url, "strategy": "mobile", "category": "performance"})
+    raw = request("https://pagespeedonline.googleapis.com/pagespeedonline/v5/runPagespeed",
+                  params={"key": key, "url": url, "strategy": "mobile", "category": "performance",
+                          "fields": "lighthouseResult(requestedUrl,fetchTime,runtimeError,categories(performance(score)),audits)"})
     run = raw["lighthouseResult"]
     if run.get("runtimeError") or run["requestedUrl"].rstrip("/") != url.rstrip("/"):
         raise SourceError("Lighthouse did not finish the requested test")
@@ -121,6 +132,10 @@ def main():
             if now - datetime.fromisoformat(prior["checked"]) < timedelta(days=interval):
                 print(f"{source}: retained current public capture")
                 continue
+        status_path = destination / (source + "-status.json")
+        status = json.loads(status_path.read_text()) if status_path.exists() else {}
+        if status.get("error") and now - datetime.fromisoformat(status["attempted"]) < timedelta(hours=12):
+            continue
         if not os.environ.get(binding):
             print(f"::warning::{source}: missing {binding}")
             continue
@@ -129,11 +144,16 @@ def main():
             if not data or not all(part.get("headers") and part.get("rows") for part in data):
                 raise SourceError("no usable public rows")
         except SourceError as exc:
-            print(f"::warning::{source}: {exc}. Last good capture retained.")
-            continue
+            error = str(exc)
         except (ValueError, TypeError, KeyError, IndexError, AttributeError, OSError) as exc:
             detail = f": {exc.args[0]}" if isinstance(exc, KeyError) and str(exc.args[0]).isidentifier() else ""
-            print(f"::warning::{source}: unexpected {type(exc).__name__}{detail}. Last good capture retained.")
+            error = f"unexpected {type(exc).__name__}{detail}"
+        else:
+            error = ""
+        if error or status.get("error"):
+            status_path.write_text(json.dumps({"attempted": now.isoformat(timespec="seconds"), "error": error}) + "\n")
+        if error:
+            print(f"::warning::{source}: {error}. Last good capture retained.")
             continue
         record = {"checked": now.isoformat(timespec="seconds"), "source": source, "tables": data}
         pending = target.with_suffix(".tmp")
@@ -144,10 +164,16 @@ def main():
 
 def tables(view, source):
     path = view / SECTION / "captures" / (source + ".json")
+    state = path.with_name(source + "-status.json")
+    attempt = json.loads(state.read_text()) if state.exists() else {}
+    note = ""
+    if attempt.get("error"):
+        note = (f'<p class="datum">The source did not return a verified table on {escape(attempt["attempted"][:10])} UTC. '
+                'The collector will retry.</p>')
     if not path.exists():
-        return '<p class="datum">Awaiting the first verified capture.</p>'
+        return note or '<p class="datum">Awaiting the first verified capture.</p>' 
     record = json.loads(path.read_text())
-    text = [f'<p class="datum">Source checked {escape(record["checked"][:10])} UTC</p>']
+    text = [note, f'<p class="datum">Source checked {escape(record["checked"][:10])} UTC</p>']
     for table in record["tables"]:
         text.append(f'<h2>{escape(table["title"])}</h2><p>{escape(table["note"])}</p>')
         text.append('<div class="data-scroll" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr>')
