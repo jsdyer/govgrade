@@ -3,19 +3,29 @@
 <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="compare.css"><script type="module" src="compare.mjs"></script><script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
 </head><body><header><div class="masthead"><a class="brand" href="https://coolcode.ca/"><span class="brandmark">cc</span> CoolCode <span class="muted">/ Gov Grade</span></a><nav class="header-links" aria-label="Related"><a href="https://coolcode.ca/atip/">ATIP Records Explorer ↗</a><a href="../#compare">Compare a saved report</a><a href="../#method">Method & sources</a></nav></div></header>
 <nav class="tool-views" aria-label="Tool views"><a href="../">Website reports</a><a href="./" aria-current="page">Web performance</a></nav><main class="source-view" id="main"><h1>How fast do public sites load?</h1>
-<p>Compare real phone visits across Canada, or enter a public page to run a mobile test with Google PageSpeed.</p>
+<p>Find a Canadian service and compare its phone loading time with another site. Enter any public URL to check it on Google.</p>
 <form id="select-site">
-<label>Site name or public URL<input type="search" id="site-search" placeholder="Try Halifax or example.ca" autocomplete="off"></label>
+<label>Department, site or public URL<input type="search" id="site-search" placeholder="Try Parks Canada, Halifax or a URL" autocomplete="off"></label>
 <label>Show<select id="level"><option value="">All Canadian sites</option></select></label>
 <label>Sort by<select id="order"><option value="name">Name</option><option value="time">Fastest first</option></select></label>
 <button type="button" id="clear">Clear</button>
 </form>
+<div class="external"><a id="crux-link" hidden target="_blank" rel="noreferrer noopener"></a>
 <a id="lab-link" hidden target="_blank" rel="noreferrer noopener"></a>
-<small>Typing filters this list locally. Opening the test sends the public page to Google without query parameters or fragments. Use public pages only.</small>
+<button id="pin" type="button" hidden>Save site</button></div>
+<small>Search stays in your browser. Google links send the address only when opened, without query strings or fragments. Saved sites stay on this device.</small>
+<div id="shortlist" aria-label="My saved sites" role="group"></div>
 <p id="size" role="status">Loading phone history…</p>
-<div class="browse"><div id="sites" role="group" aria-label="Canadian public websites"></div><section id="reading" aria-live="polite"></section></div>
-<details><summary>How does CoolCode.ca perform in a lab test?</summary>
-<p>Google Lighthouse simulates a single mobile visit. Results can vary between tests. The phone history above uses real visits across each site.</p>
+<div class="browse"><div id="sites" role="group" aria-label="Canadian public websites"></div><section id="reading">
+<div id="summary" aria-live="polite"></div>
+<div id="comparison" hidden>
+<div class="options"><label>Compare with<select id="versus"></select></label>
+<label>Periods<select id="periods"><option value="0">All saved</option><option value="8">Latest 8</option><option value="20">Latest 20</option></select></label></div>
+<div id="trend" aria-live="polite"></div>
+</div></section></div>
+<details><summary>CoolCode.ca mobile lab test history</summary>
+<p>Each Google Lighthouse test simulates one mobile visit. Results can vary between tests. The phone history above uses real visits across each site.</p>
 <!-- capture:pagespeed -->
 </details>
+<p>Weekly updates include sites from the <a href="https://www.canada.ca/en/government/dept.html">federal directory</a>. Departments on the same host share one measurement. Google publishes data only when it has enough eligible visits.</p>
 <p><a href="https://developer.chrome.com/docs/crux/history-api">Chrome UX Report methodology</a> · <a href="captures/crux.json">Phone measurements (JSON)</a> · <a href="https://pagespeed.web.dev/">PageSpeed Insights</a></p></main></body></html>

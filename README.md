@@ -4,7 +4,7 @@ A static, dated evidence viewer for security-header and TLS provider assessments
 
 <!-- coolcode:guide -->
 Choose coolcode.ca and switch the capture date to compare weekly reports. The public archive covers Jeffrey Dyer’s domains. A parked domain can have a grade if its server responds. Government entries are placeholders. A saved MDN report for another site can be compared privately in the current tab. Imports never enter the public archive.
-In Web performance, search Canadian sites by name, filter by government level or sort by phone loading time. Enter another public URL to open a separate Google PageSpeed test.
+In Web performance, search by agency or site and compare two phone loading histories over matching 28-day windows. Save a site on this device or enter a public address to open Google’s phone history or a PageSpeed test.
 <!-- /coolcode:guide -->
 
 ## Actual coverage and limitations
@@ -80,6 +80,10 @@ The separate schedule guard remains a mitigation, not a scheduling guarantee. Th
 
 ## Web performance
 
-Open [Web performance](https://coolcode.ca/govgrade/performance/) in the navigation. The directory includes governments, cities and public services. Compare the 75th percentile of Largest Contentful Paint across overlapping 28-day periods. A blank result means no history was returned. Typing filters locally. Only the explicit PageSpeed link passes the public URL to Google, without query strings or fragments. Google’s Chrome UX Report measures real phone visits. The Lighthouse check is a separate mobile lab test.
+Open [Web performance](https://coolcode.ca/govgrade/performance/) to compare real phone visits. A point shows the 75th percentile of Largest Contentful Paint across an entire HTTPS site. Multiple departments may share one site. The last eight periods, last 20 or full history are available. Select a second site to see the latest common period. Gaps indicate missing measurements. The lab history shows separate simulated Lighthouse tests for the configured URL.
 
-The trusted main build reads these GitHub Actions secrets: GOOGLE_WEB_PERF_API_KEY (CrUX History and PageSpeed Insights). Edit `web/performance/settings.json` to configure the selection. Run `python scripts/source_views.py` to refresh due series locally or dispatch the Pages workflow. The collector validates each source independently and retains its most recent successful public tables in `web/performance/captures/`. Each capture includes a check time, units, period labels and source identity for reuse. All API requests run on the server.
+The weekly build reads GOOGLE_WEB_PERF_API_KEY from GitHub Actions. It requests up to [40 overlapping 28-day periods](https://developer.chrome.com/docs/crux/history-api) per site, deduplicates both date boundaries and keeps older measurements in `web/performance/captures/`. Lab tests are keyed by URL and UTC timestamp. A failed request leaves prior data available. The directory can list sites with no eligible phone visits. A saved shortcut in local storage contains only the origin. Remove it with the same button. Arbitrary addresses are passed to Google only by a visitor opening a link. PageSpeed gets the path without the query or fragment. CrUX gets the origin only.
+
+## Expand or customize web performance
+
+The collector discovers HTTPS .ca sites from the [federal directory](https://www.canada.ca/en/government/dept.html) without contacting the listed sites. To include another site in weekly collection, add a hostname such as `"www.example.ca": ["Example service", "Public services"]` to `sites` in `web/performance/settings.json` and push to main. A changed list triggers a CrUX refresh. The Sunday workflow updates both sources and publishes the static site. A manual Pages run retries failed sources. To preview locally, run `python scripts/source_views.py` with the key available in the environment, then `python scripts/build.py`. Production data lives in Git. Visitor shortcuts do not change collection or request a security scan.

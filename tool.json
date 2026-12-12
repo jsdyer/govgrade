@@ -16,7 +16,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "MDN Observatory reports for the developer’s domains. Government entries have no grades. The performance directory uses CrUX phone histories and a separate PageSpeed lab test. Visitors can open a public URL in Google PageSpeed.",
+    "detail": "MDN Observatory reports for the developer’s domains. Government entries have no grades. Compare weekly CrUX phone histories by site or federal department. Open a public URL in Google’s CrUX or PageSpeed tools.",
     "cadence": "Weekly"
   }
 }

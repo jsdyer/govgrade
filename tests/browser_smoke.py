@@ -64,6 +64,28 @@ def main():
                 page.set_viewport_size({'width':390,'height':844})
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Horizontal mobile overflow'
                 page.screenshot(path=str(shots/'mobile.png'),full_page=True)
+                page.goto(f'http://127.0.0.1:{server.server_port}/{ROOT.name}/performance/')
+                page.locator('#trend svg').wait_for()
+                page.locator('#site-search').fill('Halifax')
+                assert 'Halifax' in page.locator('#summary').inner_text()
+                page.locator('#versus').select_option('weather.gc.ca')
+                assert 'weather.gc.ca' in page.locator('.legend').inner_text()
+                page.locator('#periods').select_option('8')
+                assert 0 < page.locator('.history li').count() <= 8
+                page.reload()
+                page.locator('#trend svg').wait_for()
+                assert page.locator('#versus').input_value()=='weather.gc.ca'
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.locator('#site-search').fill('new.example.ca/contact?token=hidden#ref')
+                assert 'hidden' not in page.locator('#lab-link').get_attribute('href')
+                assert 'contact' not in page.locator('#crux-link').get_attribute('href')
+                page.locator('#pin').click()
+                page.reload()
+                page.locator('#sites button').first.wait_for()
+                page.locator('#shortlist button').click()
+                assert page.locator('#site-search').input_value()=='https://new.example.ca'
+                page.locator('#pin').click()
+                assert not page.locator('#shortlist button').count()
                 assert not errors,errors
                 browser.close()
         finally: server.shutdown()
