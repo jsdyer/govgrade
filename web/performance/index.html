@@ -1,26 +1,29 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Web performance · Gov Grade · CoolCode</title><meta name="description" content="See how quickly pages load on Canadian public websites. Google’s Chrome UX Report measures real phone visits. The Lighthouse check is a separate mobile lab test."><link rel="canonical" href="https://coolcode.ca/govgrade/performance/">
+<title>Web performance · Gov Grade · CoolCode</title><meta name="description" content="Compare phone loading times for Canadian public services and other public websites worldwide. Google’s Chrome UX Report measures real phone visits. The Lighthouse check is a separate mobile lab test."><link rel="canonical" href="https://coolcode.ca/govgrade/performance/">
 <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="compare.css"><script type="module" src="compare.mjs"></script><script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
 </head><body><header><div class="masthead"><a class="brand" href="https://coolcode.ca/"><span class="brandmark">cc</span> CoolCode <span class="muted">/ Gov Grade</span></a><nav class="header-links" aria-label="Related"><a href="https://coolcode.ca/atip/">ATIP Records Explorer ↗</a><a href="../#compare">Compare a saved report</a><a href="../#method">Method & sources</a></nav></div></header>
 <nav class="tool-views" aria-label="Tool views"><a href="../">Website reports</a><a href="./" aria-current="page">Web performance</a></nav><main class="source-view" id="main"><h1>How fast do public sites load?</h1>
-<p>Find a Canadian service and compare its phone loading time with another site. Enter any public URL to check it on Google.</p>
+<p>Browse Canadian services or enter a public website anywhere in the world. Check two sites to compare their phone loading times.</p>
 <form id="select-site">
-<label>Department, site or public URL<input type="search" id="site-search" placeholder="Try Parks Canada, Halifax or a URL" autocomplete="off"></label>
+<label>Department, site or public URL<input type="search" id="site-search" placeholder="Try Parks Canada, Halifax or a URL" autocomplete="off" spellcheck="false" autocapitalize="none"></label>
 <label>Show<select id="level"><option value="">All Canadian sites</option></select></label>
 <label>Sort by<select id="order"><option value="name">Name</option><option value="time">Fastest first</option></select></label>
 <button type="button" id="clear">Clear</button>
 </form>
-<div class="external"><a id="crux-link" hidden target="_blank" rel="noreferrer noopener"></a>
+<div class="external"><button id="live-check" type="button" aria-describedby="lookup-privacy" hidden>Check phone history</button>
+<a id="crux-link" hidden target="_blank" rel="noreferrer noopener"></a>
 <a id="lab-link" hidden target="_blank" rel="noreferrer noopener"></a>
 <button id="pin" type="button" hidden>Save site</button></div>
-<small>Search stays in your browser. Google links send the address only when opened, without query strings or fragments. Saved sites stay on this device.</small>
+<small id="lookup-privacy">Typing filters locally. Checking phone history sends only the site’s protocol and hostname to CoolCode and Google. PageSpeed also receives the path when opened. Save site keeps a shortcut on this device.</small>
+<p id="live-status" role="status"></p>
+<div id="recent" hidden><strong>Checked in this tab</strong><div id="live-sites" role="group" aria-label="Live sites"></div><button type="button" id="clear-live">Clear live results</button></div>
 <div id="shortlist" aria-label="My saved sites" role="group"></div>
 <p id="size" role="status">Loading phone history…</p>
-<div class="browse"><div id="sites" role="group" aria-label="Canadian public websites"></div><section id="reading">
+<div class="browse"><div id="sites" role="group" aria-label="Public websites"></div><section id="reading">
 <div id="summary" aria-live="polite"></div>
 <div id="comparison" hidden>
 <div class="options"><label>Compare with<select id="versus"></select></label>
-<label>Periods<select id="periods"><option value="0">All saved</option><option value="8">Latest 8</option><option value="20">Latest 20</option></select></label></div>
+<label>Periods<select id="periods"><option value="0">All available</option><option value="8">Latest 8</option><option value="20">Latest 20</option></select></label></div>
 <div id="trend" aria-live="polite"></div>
 </div></section></div>
 <details><summary>CoolCode.ca mobile lab test history</summary>

@@ -13,12 +13,18 @@ export function pairedRows(a, b, limit) {
 }
 
 export function publicPage(raw) {
-  if (!raw || /[\s\\]/.test(raw) || raw.length>2048) return null;
+  if (typeof raw!=='string' || !raw || /[\s\\\u0000-\u001f\u007f]/.test(raw) || raw.length>2048) return null;
   try {
-    const url = new URL(raw.includes('://') ? raw : 'https://'+raw);
-    if (!/^https?:$/.test(url.protocol) || url.username || url.password || url.port ||
-      !/^(?:[a-z0-9][a-z0-9-]*\.)+[a-z]{2,}$/i.test(url.hostname) ||
-      /\.(local|internal|localhost|lan|home|arpa)$/i.test(url.hostname)) return null;
+    const input=/^https?:\/\//i.test(raw)?raw:'https://'+raw;
+    // Reject explicit ports (including default ports) and credentials before URL canonicalization.
+    const authority=input.slice(input.indexOf('://')+3).split(/[/?#]/)[0];
+    if (!authority || /[:@%]/.test(authority)) return null;
+    const url=new URL(input);
+    const labels=url.hostname.split('.');
+    if (url.username || url.password || url.port || url.hostname.length>253 || labels.length<2 ||
+      labels.some(label=>!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label)) ||
+      !/^[a-z]{2,63}$/i.test(labels.at(-1)) ||
+      /\.(local|internal|localhost|lan|home|arpa|test|invalid|example|onion)$/i.test(url.hostname)) return null;
     url.hash=''; url.search='';
     return url;
   } catch { return null; }
@@ -29,4 +35,46 @@ export function googleHistory(page) {
     view:'cwvsummary',url:page.origin+'/',identifier:'origin',device:'PHONE',
     periodStart:'0',periodEnd:'-1',display:'p75s'
   });
+}
+
+// Keep HTTP and HTTPS observations separate. The weekly directory uses HTTPS.
+export function siteKey(page) {
+  return page.protocol==='https:' ? page.hostname : page.origin;
+}
+
+function day(value) {
+  if (typeof value!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return NaN;
+  const ts=Date.parse(value);
+  return Number.isFinite(ts) && new Date(ts).toISOString().startsWith(value) ? ts : NaN;
+}
+
+export function liveTable(payload, origin, saved=[]) {
+  const {data,fetched_at}=payload??{};
+  if(data?.origin!==origin || !Array.isArray(data.rows) || !data.rows.length ||
+     data.rows.length>40 || typeof fetched_at!=='string' || !Number.isFinite(Date.parse(fetched_at))) {
+    throw new Error('Invalid history');
+  }
+  let last=-Infinity;
+  const intervals=new Map(saved.map(row=>[row[0]+'|'+row[1],row]));
+  for(const row of data.rows){
+    if(!Array.isArray(row)||row.length!==3) throw new Error('Invalid row');
+    const [start,end,value]=row;
+    const through=day(end);
+    if(through-day(start)!==27*86400000 || through<=last ||
+       !Number.isSafeInteger(value) || value<0) throw new Error('Invalid measurement');
+    intervals.set(start+'|'+end,row);
+    last=through;
+  }
+  return {checked:fetched_at,rows:[...intervals.values()].sort((a,b)=>a[1].localeCompare(b[1]))};
+}
+
+export function lookupIssue(status, retry) {
+  if(status===404) return 'Google has no phone history for this address. Check the final hostname, including www, or try PageSpeed.';
+  if(status===400) return 'Enter a public website without a password, IP address or port.';
+  if(status===429) {
+    const seconds=Number(retry);
+    return 'Live checks are busy. '+(Number.isSafeInteger(seconds) && seconds>0 && seconds<=86400
+      ? 'Try again in '+seconds+' seconds.' : 'Please try again later.');
+  }
+  return 'Live history is unavailable. Browse the saved directory or open Google’s phone history above.';
 }

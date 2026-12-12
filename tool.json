@@ -1,7 +1,7 @@
 {
   "id": "govgrade",
   "title": "Gov Grade",
-  "description": "Browse weekly website report cards for CoolCode and Jeffrey Dyer’s other domains, or compare a saved MDN report privately.",
+  "description": "Browse weekly security reports for CoolCode and Jeffrey Dyer’s other domains, compare a saved MDN report privately or check phone loading times for public websites.",
   "category": "security",
   "tags": [
     "canada",
@@ -15,8 +15,8 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "snapshot",
-    "detail": "MDN Observatory reports for the developer’s domains. Government entries have no grades. Compare weekly CrUX phone histories by site or federal department. Open a public URL in Google’s CrUX or PageSpeed tools.",
+    "mode": "mixed",
+    "detail": "MDN Observatory grades cover the developer’s domains. Compare weekly Canadian and live worldwide phone histories from Google’s Chrome UX Report where data is available.",
     "cadence": "Weekly"
   }
 }

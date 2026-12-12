@@ -1,10 +1,10 @@
 # Gov Grade
 
-A static, dated evidence viewer for security-header and TLS provider assessments of the developer’s own domains. Works at `https://coolcode.ca/govgrade/`. Browser controls operate on versioned JSON; they never submit scans.
+Gov Grade shows dated security-header and TLS assessments of the developer’s own domains and a separate [Web performance](https://coolcode.ca/govgrade/performance/) view for public sites. Its browser controls never submit security scans.
 
 <!-- coolcode:guide -->
 Choose coolcode.ca and switch the capture date to compare weekly reports. The public archive covers Jeffrey Dyer’s domains. A parked domain can have a grade if its server responds. Government entries are placeholders. A saved MDN report for another site can be compared privately in the current tab. Imports never enter the public archive.
-In Web performance, search by agency or site and compare two phone loading histories over matching 28-day windows. Save a site on this device or enter a public address to open Google’s phone history or a PageSpeed test.
+In Web performance, search Canadian agencies or enter a public web address and press Check. Check another site to compare real phone loading times over matching 28-day periods. Live results stay in this tab. Save site keeps a shortcut on this device.
 <!-- /coolcode:guide -->
 
 ## Actual coverage and limitations
@@ -80,9 +80,16 @@ The separate schedule guard remains a mitigation, not a scheduling guarantee. Th
 
 ## Web performance
 
-Open [Web performance](https://coolcode.ca/govgrade/performance/) to compare real phone visits. A point shows the 75th percentile of Largest Contentful Paint across an entire HTTPS site. Multiple departments may share one site. The last eight periods, last 20 or full history are available. Select a second site to see the latest common period. Gaps indicate missing measurements. The lab history shows separate simulated Lighthouse tests for the configured URL.
+Open [Web performance](https://coolcode.ca/govgrade/performance/) to compare real phone visits. A point shows the 75th percentile of Largest Contentful Paint across a site with the same protocol and hostname. Multiple departments may share one site. The last eight periods, last 20 or full history are available. Select a second site to see the latest common period. Gaps indicate missing measurements. The lab history shows separate simulated Lighthouse tests for the configured URL.
 
-The weekly build reads GOOGLE_WEB_PERF_API_KEY from GitHub Actions. It requests up to [40 overlapping 28-day periods](https://developer.chrome.com/docs/crux/history-api) per site, deduplicates both date boundaries and keeps older measurements in `web/performance/captures/`. Lab tests are keyed by URL and UTC timestamp. A failed request leaves prior data available. The directory can list sites with no eligible phone visits. A saved shortcut in local storage contains only the origin. Remove it with the same button. Arbitrary addresses are passed to Google only by a visitor opening a link. PageSpeed gets the path without the query or fragment. CrUX gets the origin only.
+The weekly build reads GOOGLE_WEB_PERF_API_KEY from GitHub Actions. It requests up to [40 overlapping 28-day periods](https://developer.chrome.com/docs/crux/history-api) per site, deduplicates both date boundaries and keeps older measurements in `web/performance/captures/`. Lab tests are keyed by URL and UTC timestamp. A failed request leaves prior data available. The directory can list sites with no eligible phone visits.
+### Visitor lookups
+
+Typing and opening a saved shortcut filter locally. The **Check** button sends just the origin (for example, `https://www.canada.ca`) to the CoolCode visitor Worker, which looks up published Chrome UX Report measurements at Google. It never visits the entered site. Credentials, IP addresses and explicit ports are rejected. Paths, query strings and fragments are excluded. Google’s external CrUX link receives the origin. The separate PageSpeed link also includes the path, with the query and fragment removed.
+
+Check two sites to compare them, or choose a weekly series in **Compare with**. HTTP and HTTPS results stay separate. Live results stay in memory until cleared or reloaded. **Save site** stores only the origin on this device. Shortcuts and live checks never change the weekly archive. When Google has too few visits or live checks are unavailable, the saved directory and external links remain available.
+
+The client sends `POST /api/govgrade/history` with JSON `{"origin":"https://www.canada.ca"}` to `https://coolcode-visitor-api.jeffdyer.workers.dev`. The Worker requires its own `GOOGLE_WEB_PERF_API_KEY` secret. GitHub Actions uses a separate secret of the same name for scheduled updates. Keep both out of browser code. A successful response contains `fetched_at`, `data.origin` and up to 40 oldest-first `data.rows` of `[firstDate, lastDate, LCP p75 in milliseconds]` for phones. The browser tests use fixtures to avoid consuming live quota.
 
 ## Expand or customize web performance
 

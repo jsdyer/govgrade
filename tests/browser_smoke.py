@@ -11,6 +11,63 @@ ROOT=Path(__file__).resolve().parents[1]
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 
+def check_visitor_history(page):
+    requests=[]
+    endpoint='https://coolcode-visitor-api.jeffdyer.workers.dev/api/govgrade/history'
+    def respond(route):
+        request=route.request
+        headers={'Access-Control-Allow-Origin':'*','Access-Control-Expose-Headers':'Retry-After',
+                 'Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST, OPTIONS'}
+        if request.method=='OPTIONS':
+            return route.fulfill(status=204,headers=headers)
+        requests.append(request)
+        origin=request.post_data_json['origin']
+        status={'https://empty.site.ca':404,'https://busy.site.ca':429,'https://offline.site.ca':503}.get(origin,200)
+        if status!=200:
+            return route.fulfill(status=status,json={'error':{'code':'message','message':'sensitive'}},
+                                 headers={**headers,'Retry-After':'60'})
+        ms=1500 if origin=='https://alpha.site.ca' else 1250
+        route.fulfill(status=200,headers=headers,json={'data':{'origin':origin,
+            'rows':[['2026-01-01','2026-01-28',1300],['2026-01-08','2026-02-04',ms]]},
+            'fetched_at':'2026-02-12T00:00:00Z'})
+    page.route(endpoint,respond)
+    query=page.locator('#site-search')
+    button=page.locator('#live-check')
+    status=page.locator('#live-status')
+    for invalid in ['name:pass@site.ca','localhost','http://example.ca:80']:
+        query.fill(invalid)
+        assert button.is_hidden()
+    for i,host in enumerate(['alpha.site.ca','bravo.site.ca']):
+        query.fill(host+'/docs?token=private#fragment')
+        query.press('Enter')
+        assert len(requests)==i
+        button.click()
+        status.filter(has_text='Loaded 2 periods').wait_for()
+        request=requests[-1]
+        assert request.method=='POST' and request.post_data_json=={'origin':'https://'+host}
+        assert not {'referer','cookie'} & request.all_headers().keys()
+        assert host not in page.url and host not in page.evaluate('JSON.stringify(localStorage)')
+        assert page.locator('#live-sites button').count()==i+1
+    assert 'bravo.site.ca was 250 ms faster than alpha.site.ca' in page.locator('.delta').inner_text()
+    assert page.locator('.legend span').count()==2
+    page.set_viewport_size({'width':320,'height':840})
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Live comparison overflow'
+    page.locator('#versus').select_option('weather.gc.ca')
+    assert 'weather.gc.ca' in page.locator('.legend').inner_text()
+    for host,message in [('empty','no phone history'),('busy','60 seconds'),('offline','saved directory')]:
+        query.fill(host+'.site.ca')
+        button.click()
+        status.filter(has_text=message).wait_for()
+        assert 'sensitive' not in status.inner_text()
+        assert page.locator('#lab-link').is_visible() and page.locator('#crux-link').is_visible()
+    page.locator('#live-sites button').first.click()
+    assert page.locator('#trend svg').is_visible() and len(requests)==5
+    page.locator('#clear-live').click()
+    assert page.locator('#recent').is_hidden()
+    assert page.locator('#sites button').count()>0
+    assert page.locator('#versus option[value="alpha.site.ca"]').count()==0
+    page.unroute(endpoint,respond)
+
 def main():
     shots=ROOT/'browser-checks';shots.mkdir(exist_ok=True)
     manifest=json.loads((ROOT/'data/manifest.json').read_text());capture=json.loads((ROOT/'data'/manifest['captures'][-1]['path']).read_text());site_count=len(capture['sites']);available_count=sum(s['observatory']['state']=='ready' for s in capture['sites'])
@@ -86,6 +143,7 @@ def main():
                 assert page.locator('#site-search').input_value()=='https://new.example.ca'
                 page.locator('#pin').click()
                 assert not page.locator('#shortlist button').count()
+                check_visitor_history(page)
                 assert not errors,errors
                 browser.close()
         finally: server.shutdown()

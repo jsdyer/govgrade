@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {googleHistory,pairedRows,publicPage} from '../web/performance/history.mjs';
+import {googleHistory,pairedRows,publicPage,siteKey,liveTable,lookupIssue} from '../web/performance/history.mjs';
 
 test('Align both boundaries before comparing. Retain missing weeks and all old values.',()=>{
   const a=[['01','28',0],['08','35',1123]];
@@ -19,4 +19,37 @@ test('Custom pages lose their query and fragment. Origin history drops the path 
   const params=new URLSearchParams(googleHistory(page).split('?')[1]);
   assert.equal(params.get('url'),'https://new.example.org/');
   assert.equal(params.get('device'),'PHONE');
+});
+
+test('Only public HTTP(S) origins can be checked. Protocols stay separate.',()=>{
+  for (const value of ['example.org:443','http://example.org:80','https://@example.org',
+    'https://localhost','www.private.internal','home.lan','127.1','0x7f000001',
+    'foo.bar.test','://broken','example.com://oops','my-example-.com','fake..tld']) {
+    assert.equal(publicPage(value),null,value);
+  }
+  assert.equal(siteKey(publicPage('EXAMPLE.org/path?q=private#fragment')),'example.org');
+  assert.equal(siteKey(publicPage('http://example.org')),'http://example.org');
+});
+
+test('Live values merge by both boundaries without changing the saved series',()=>{
+  const origin='https://www.example.org';
+  const checked='2026-02-12T00:00:00Z';
+  const saved=[['2025-12-25','2026-01-21',900],['2026-01-01','2026-01-28',100]];
+  const rows=[['2026-01-01','2026-01-28',1300],['2026-01-08','2026-02-04',1200]];
+  const make=(r=rows,host=origin)=>liveTable({data:{origin:host,rows:r},fetched_at:checked},origin,saved);
+  assert.deepEqual(make(),{checked,rows:[saved[0],...rows]});
+  assert.equal(saved[1][2],100);
+  assert.throws(()=>make(rows,'http://www.example.org'));
+  for(const data of [[],Array(41).fill(rows[0]),[rows[1],rows[0]],[rows[0],rows[0]],
+    [['2026-01-01','2026-01-29',123]], [['2026-02-30','2026-03-29',123]],
+    [['2026-01-01','2026-01-28',null]], [['2026-01-01','2026-01-28',-23]]]) {
+    assert.throws(()=>make(data));
+  }
+});
+
+test('Failure messages offer useful alternatives and ignore arbitrary retry text',()=>{
+  assert.match(lookupIssue(404),/PageSpeed/);
+  assert.match(lookupIssue(429,'60'),/60 seconds/);
+  assert.doesNotMatch(lookupIssue(429,'evil'),/evil/);
+  assert.match(lookupIssue(503),/saved directory/);
 });
