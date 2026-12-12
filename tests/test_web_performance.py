@@ -9,6 +9,13 @@ import source_views as views
 
 
 class WebPerformance(unittest.TestCase):
+    def test_google_errors_report_only_a_fixed_category(self):
+        self.assertEqual(views.google_error_category({"error": {"details": [{"reason": "API_KEY_SERVICE_BLOCKED"}]}}),
+                         "API restriction on key")
+        self.assertEqual(views.google_error_category({"error": {"message": "Pagespeed has not been used in project EXAMPLE."}}),
+                         "API disabled for project")
+        self.assertEqual(views.google_error_category({"not_google": "a private value"}), "No Google error details")
+
     def test_lab_score_and_field_coverage_are_distinct(self):
         url = "https://example.org/"
         run = {"requestedUrl": url, "fetchTime": "2026-01-08T02:00:00Z", "categories": {"performance": {"score": 0.81}},

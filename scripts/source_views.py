@@ -21,6 +21,32 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+def google_error_category(body):
+    """Only return fixed labels; provider messages can contain the request or project."""
+    failure = body.get("error") if isinstance(body, dict) else None
+    if not isinstance(failure, dict):
+        return "No Google error details"
+    reasons = {r.get("reason") for k in ("errors", "details")
+               for r in (failure.get(k) or []) if isinstance(r, dict)}
+    known = {
+        "API_KEY_SERVICE_BLOCKED": "API restriction on key", "SERVICE_DISABLED": "API disabled for project",
+        "accessNotConfigured": "API disabled for project", "API_KEY_HTTP_REFERRER_BLOCKED": "Referrer restriction",
+        "API_KEY_IP_ADDRESS_BLOCKED": "IP restriction", "API_KEY_INVALID": "Invalid key",
+        "dailyLimitExceeded": "Daily quota", "quotaExceeded": "Quota exceeded", "rateLimitExceeded": "Rate limit"}
+    for reason, label in known.items():
+        if reason in reasons:
+            return label
+    message = str(failure.get("message", "")).lower()
+    for phrase, label in (("has not been used", "API disabled for project"), ("not enabled", "API disabled for project"),
+                          ("is disabled", "API disabled for project"), ("are blocked", "API restriction on key"),
+                          ("referer", "Referrer restriction"), ("quota", "Quota exceeded")):
+        if phrase in message:
+            return label
+    if failure.get("status") == "PERMISSION_DENIED" or "forbidden" in reasons:
+        return "Google denied permission"
+    return "Google did not provide a specific cause"
+
+
 def request(url, headers=None, params=None, body=None, xml=False):
     if params:
         url += "?" + urlencode(params)
@@ -32,16 +58,11 @@ def request(url, headers=None, params=None, body=None, xml=False):
         with build_opener(NoRedirect).open(Request(url, headers=headers, data=data), timeout=75) as response:
             raw = response.read(6_000_001)
     except HTTPError as exc:
-        # Emit only documented Google error codes. Error bodies can contain request details.
         try:
-            failure = json.load(exc)["error"]
-            reasons = [str(item.get("reason", "")) for item in failure.get("details", []) + failure.get("errors", [])]
-        except (ValueError, KeyError, TypeError, AttributeError):
-            reasons = []
-        allowed = {"API_KEY_SERVICE_BLOCKED", "API_KEY_HTTP_REFERRER_BLOCKED", "API_KEY_IP_ADDRESS_BLOCKED",
-                   "API_KEY_INVALID", "SERVICE_DISABLED", "accessNotConfigured", "dailyLimitExceeded",
-                   "rateLimitExceeded", "quotaExceeded"}
-        detail = next((reason for reason in reasons if reason in allowed), "")
+            body = json.loads(exc.read(16000))
+        except (ValueError, UnicodeError):
+            body = {}
+        detail = google_error_category(body)
         raise SourceError(f"HTTP {exc.code}" + (" · " + detail if detail else "")) from None
     except (OSError, URLError):
         raise SourceError("connection unavailable") from None
@@ -134,7 +155,8 @@ def main():
                 continue
         status_path = destination / (source + "-status.json")
         status = json.loads(status_path.read_text()) if status_path.exists() else {}
-        if status.get("error") and now - datetime.fromisoformat(status["attempted"]) < timedelta(hours=12):
+        if (status.get("error") and os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
+                and now - datetime.fromisoformat(status["attempted"]) < timedelta(hours=12)):
             continue
         if not os.environ.get(binding):
             print(f"::warning::{source}: missing {binding}")
