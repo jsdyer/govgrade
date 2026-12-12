@@ -17,7 +17,44 @@ concurrency:
   group: source-and-pages
   cancel-in-progress: false
 jobs:
+  capture-views:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: govgrade-extra-sources
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.save.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Collect public source tables
+        env:
+          GOOGLE_WEB_PERF_API_KEY: ${{ secrets.GOOGLE_WEB_PERF_API_KEY }}
+        run: python scripts/source_views.py
+      - name: Save verified tables
+        id: save
+        run: |
+          if compgen -G 'web/performance/captures/*.json' >/dev/null; then
+            git add -- web/performance/captures/*.json
+          fi
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Retain verified public source tables'
+            git push origin HEAD:main
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   build:
+    needs: capture-views
+    if: always() && (needs.capture-views.result == 'success' || needs.capture-views.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -27,6 +64,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ needs.capture-views.outputs.revision || github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
@@ -105,7 +143,7 @@ jobs:
         with:
           path: dist
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'
+    if: always() && needs.build.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10

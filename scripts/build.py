@@ -55,6 +55,7 @@ def metadata(root=ROOT):
 
 
 def build(root=ROOT):
+    from source_views import publish_views
     tool = metadata(root)
     history = manifest(root)
     if not history["captures"]:
@@ -68,6 +69,7 @@ def build(root=ROOT):
     with tempfile.TemporaryDirectory(prefix="coolcode-tool-") as temporary:
         stage = Path(temporary) / "site"
         shutil.copytree(web, stage)
+        publish_views(stage)
         shutil.copytree(root / "data", stage / "data")
         if (root/'config/sites.json').exists():
             from targets import read_config

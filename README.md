@@ -4,6 +4,7 @@ A static, dated evidence viewer for security-header and TLS provider assessments
 
 <!-- coolcode:guide -->
 Choose coolcode.ca and switch the capture date to compare weekly reports. The public archive covers Jeffrey Dyer’s domains. A parked domain can have a grade if its server responds. Government entries are placeholders. A saved MDN report for another site can be compared privately in the current tab. Imports never enter the public archive.
+Use Web performance to compare real visits to Canadian public websites with a separately labelled Lighthouse lab test.
 <!-- /coolcode:guide -->
 
 ## Actual coverage and limitations
@@ -76,3 +77,9 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 The separate schedule guard remains a mitigation, not a scheduling guarantee. The independent [CoolCode refresh watchdog](https://github.com/jsdyer/jsdyer.github.io/blob/main/services/refresh-watchdog/README.md) is maintained in GitHub and uses the generated workflow and freshness registry; do not maintain another target list here. Using it requires installation on a Linux server and GitHub credentials with access to this repository. A generated target does not prove that a private server has adopted it; verify the installed service's report. The guard does not collect data, create dummy commits or change source/check timestamps. Successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+## Web performance
+
+Open [Web performance](https://coolcode.ca/govgrade/performance/) in the navigation. See how quickly pages load on Canadian public websites. Google’s Chrome UX Report measures real phone visits. The Lighthouse check is a separate mobile lab test.
+
+The trusted main build reads these GitHub Actions secrets: GOOGLE_WEB_PERF_API_KEY (CrUX History and PageSpeed Insights). Edit `web/performance/settings.json` to configure the selection. Run `python scripts/source_views.py` to refresh due series locally or dispatch the Pages workflow. The collector validates each source independently and retains its most recent successful public tables in `web/performance/captures/`. Each capture includes a check time, units, period labels and source identity for reuse. All API requests run on the server.

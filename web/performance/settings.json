@@ -1,0 +1,8 @@
+{
+  "origins": [
+    "https://www.canada.ca",
+    "https://weather.gc.ca",
+    "https://www.statcan.gc.ca"
+  ],
+  "lab_url": "https://coolcode.ca/"
+}
