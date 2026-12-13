@@ -29,6 +29,11 @@
       "captured_at": "2026-12-06T16:35:08Z",
       "path": "history/2026-12-06T163508Z.json",
       "sha256": "5aceb3d4c670c4dc1d345717eb7d2cdb143eb75295d98494ac6b59b6c09fb31c"
+    },
+    {
+      "captured_at": "2026-12-13T09:51:05Z",
+      "path": "history/2026-12-13T095105Z.json",
+      "sha256": "ac01c7050a0156f572b3510b2125de794fb6cacb3163cad082d0b6100a9f8435"
     }
   ],
   "schema_version": 1

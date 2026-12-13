@@ -1,11 +1,11 @@
 {
   "available_count": 11,
-  "capture_count": 6,
-  "captured_at": "2026-12-06T16:35:08Z",
+  "capture_count": 7,
+  "captured_at": "2026-12-13T09:51:05Z",
   "config_sha256": "29126d98ccbad59b79bf900d4066d1fd017e800911bfbb526b24501e760bfa2c",
   "coverage": "12 owned sites enabled, 11 reports available in this capture, 5 selected sites paused. TLS reports remain at SSL Labs.",
   "history_url": "./manifest.json",
-  "latest": "history/2026-12-06T163508Z.json",
+  "latest": "history/2026-12-13T095105Z.json",
   "record_count": 17,
   "schema_version": 1,
   "sites": [
@@ -22,13 +22,13 @@
       "tls_state": "permission_required"
     },
     {
-      "grade": "D+",
+      "grade": "D",
       "host": "liminalhacker.com",
       "observatory_state": "ready",
       "tls_state": "permission_required"
     },
     {
-      "grade": "D+",
+      "grade": "D",
       "host": "slashaccess.com",
       "observatory_state": "ready",
       "tls_state": "permission_required"
