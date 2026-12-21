@@ -19,3 +19,170 @@
 .source-view .datum { font-size:.9rem; }
 .data-scroll { max-width:100%; overflow:auto; }
 .source-view .markets { width:100%; margin:0 0 .8rem; }
+
+/* Keep the archive sheets separate from the performance charts. */
+.notebook {
+  --ink:#163834; --accent:#086354; --muted:#48645d; --paper:#f5f3e8;
+  --panel:#fffef9; --line:#cad5c8; --accentlight:#dbf2e4; --yellow:#ffdc75;
+  --chalk:#15483e;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 25px,#b5c7be46 25px,#b5c7be46 26px);
+}
+.notebook .skip {position:absolute;top:-200px;z-index:9;background:white;padding:.65rem}
+.notebook .skip:focus {top:0}
+.notebook .masthead {padding:10px 32px}
+.notebook .brandmark {background:var(--chalk);color:var(--yellow);font-size:18px}
+.notebook .tool-views {width:auto;max-width:1480px;margin:0 auto;padding:4px 32px 0;gap:0}
+.notebook .tool-views a {font-size:.935rem;border:0;border-radius:9px 9px 0 0;padding:9px 18px;background:#dce6d8}
+.notebook .tool-views a:is(:hover,[aria-current]) {background:var(--chalk);color:#fffdee}
+.notebook .tool-views a:focus-visible {outline-color:#ce5719}
+.notebook main {padding-top:0}
+.notebook .hero {
+  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 32%;
+  align-items:center;gap:16px;margin:0;padding:22px clamp(18px,3vw,46px);
+  background:radial-gradient(ellipse at 84% 60%,#24675a,transparent 55%),var(--chalk);
+  border-radius:0 12px 0 0;color:#fffdee;
+  border-bottom:7px solid #d69148;box-shadow:0 2px 0 #925527;
+}
+.notebook .hero .eyebrow {color:#ffdf89;font:700 .78rem/1.35 monospace;letter-spacing:.1em}
+.notebook .eyebrow:before {display:none}
+.notebook h1 {font:700 clamp(3.2rem,5.1vw,5.1rem)/.94 Georgia,serif;letter-spacing:-.05em}
+.notebook h1 em {position:relative;color:var(--yellow)}
+.notebook h1 em:after {content:"";position:absolute;right:0;left:0;bottom:.005em;border-top:.045em solid;border-radius:50%;transform:rotate(-2deg)}
+.notebook .intro {font-size:1rem;color:#fffef7;max-width:64ch;line-height:1.42}
+.notebook .folio {width:100%;max-height:226px;justify-self:center}
+.notebook .toolbar {
+  display:grid;grid-template-columns:minmax(13rem,1fr) minmax(13rem,1fr) 21.8rem auto;gap:.6rem 1rem;
+  margin:0;padding:20px 24px 12px;background:var(--panel);border:1px solid var(--line);border-top:0;
+}
+.notebook .toolbar label,.notebook .picker {min-width:0}
+.notebook .label {color:var(--ink);font-size:.88rem;font-weight:660;margin-bottom:.3rem}
+.notebook input,.notebook select,.notebook button {min-height:44px}
+.notebook input,.notebook select {font-size:1rem}
+.notebook .date-buttons {display:grid;grid-template-columns:2.75rem minmax(0,1fr) 2.75rem}
+.notebook .date-buttons select {border-radius:0;padding-inline:.44rem}
+.notebook .date-buttons button,.notebook .pager button,.notebook .earlier button,.notebook #latest {
+  background:#e1f1e6;color:#13483d;border:1px solid #93ac9d;border-radius:5px;
+  padding:.3rem .68rem;font-weight:660;font-size:.875rem;
+}
+.notebook .date-buttons button {font-size:1.22rem;border-radius:5px 0 0 5px;padding:0}
+.notebook .date-buttons button:last-child {border-radius:0 5px 5px 0}
+.notebook button:disabled {cursor:default;opacity:.55}
+.notebook :is(.date-buttons,.pager,.earlier,.actions) button:enabled:hover,.notebook #latest:hover {background:var(--yellow);border-color:#a87714;color:var(--ink)}
+.notebook .actions {display:flex;gap:.5rem}
+.notebook .actions button {font-size:.89rem;padding-inline:.85rem}
+.notebook .edition {display:flex;gap:.6em 1em;align-items:center;flex-wrap:wrap;text-align:left;grid-column:1/-1;font-size:.8rem;margin:0}
+.notebook .edition strong {font:600 .83rem/1.4 system-ui,sans-serif;margin:0}
+.notebook .edition span {margin-left:auto}
+.notebook #latest {min-height:36px;background:#ffe7a3}
+.notebook .stats {margin:0;border-radius:0 0 9px 9px;background:#eaf0e3;border-top:none}
+.notebook .stat {display:flex;align-items:center;gap:.8rem;line-height:1.2;padding:12px 20px}
+.notebook .stat strong {margin:0;font-family:Georgia,serif;font-size:1.85rem}
+.notebook .stat span {font-size:.86rem;color:#345147}
+.notebook .callout:not(.warning) {background:transparent;border:0;padding:0 .25rem;font-size:.88rem;margin:1rem auto}
+.notebook .workspace {gap:1rem}
+.notebook .panel {min-width:0;box-shadow:0 4px 0 #dfe2d6}
+.notebook .panel-head {background:#f7e8b6;border-bottom-color:#d5c394;padding:14px 18px}
+.notebook .panel-head h2,.notebook .detail-title h2 {font:bold 1.55rem/1.2 Georgia,serif;margin-bottom:4px}
+.notebook .count {color:#44554d;font-size:.88rem}
+.notebook .list {max-height:min(62vh,47rem);overflow-y:auto;overscroll-behavior:auto;scrollbar-color:#608e81 #e6eee5}
+.notebook .list button {padding:12px 16px}
+.notebook .list button strong {font-size:.97rem;line-height:1.26;overflow-wrap:anywhere}
+.notebook .list button small {font-size:.84rem}
+.notebook .list button:focus-visible {outline-offset:-4px}
+.notebook .grade {font:italic 700 1.95rem/1.12 Georgia,serif;text-align:center}
+.notebook .provider .grade {font-size:3rem;border:2px solid;border-radius:50%;padding:.2rem .55rem;transform:rotate(-6deg)}
+.notebook .provider:first-child {background:#f2f8f1}
+.notebook .provider .grade-line {display:flex;align-items:center;flex-wrap:wrap}
+.notebook .small,.notebook .notice,.notebook .history-item span,.notebook table,.notebook dl {font-size:.87rem}
+.notebook :is(.provider,.panel-body,.panel-head,.privacy) {overflow-wrap:anywhere}
+.notebook .earlier {background:var(--panel);padding:12px;border-left:3px solid #cb842b;display:grid;gap:5px;font-size:.86rem;margin-bottom:14px}
+.notebook .earlier button {justify-self:start;margin-top:3px}
+.notebook #report {scroll-margin-top:1rem}
+.notebook .pager:not([hidden]) {display:flex;gap:.55rem;align-items:center;padding:8px 16px;background:#edf3e8;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.notebook #position {font-variant-numeric:tabular-nums;font-size:.85rem}
+.notebook #return-site {margin-left:auto;background:var(--panel)}
+.notebook #clear-local {margin-top:10px}
+.notebook :is(summary,a,input,select,button,#report):focus-visible {outline:3px solid #2075cc;outline-offset:2px}
+.notebook #sites button:focus-visible {outline-offset:-4px}
+@media(min-width:901px) and (min-height:550px) {
+  .notebook .directory {position:sticky;top:.7rem}
+}
+@media(max-width:1200px) {
+  .notebook .toolbar {grid-template-columns:minmax(0,1fr) minmax(0,1fr) 21.2rem}
+  .notebook .actions {grid-column:3;justify-self:end;grid-row:2}
+  .notebook .edition {grid-column:1/3;align-self:center}
+  .notebook .edition span {margin-left:0}
+}
+@media(max-width:1050px) {
+  .notebook .masthead,.notebook .tool-views {padding-inline:22px}
+  .notebook .stat {padding-inline:14px}
+}
+@media(max-width:900px) {
+  .notebook .toolbar {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .notebook .picker {grid-column:1/-1}
+  .notebook .actions {grid-column:2;grid-row:auto}
+  .notebook .edition {grid-column:1;grid-row:3}
+  .notebook .edition span {display:none}
+  .notebook .workspace {grid-template-columns:minmax(0,1fr)}
+  .notebook .list {max-height:15.7rem}
+  .notebook .list button {padding-block:8px}
+  .notebook .provider-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px) {
+  .notebook .header-links {flex-wrap:wrap;justify-content:flex-end;gap:4px 12px;font-size:.75rem}
+  .notebook .header-links a:first-child {display:none}
+  .notebook .masthead,.notebook .tool-views,.notebook main {padding-inline:14px}
+  .notebook .masthead {padding-block:7px}
+  .notebook .brand {font-size:.95rem;flex-shrink:0}
+  .notebook .brand .muted {display:none}
+  .notebook .tool-views a {flex:1;text-align:center;font-size:.88rem;padding:8px 3px}
+  .notebook .hero {display:block;border-radius:0;padding:16px}
+  .notebook .hero .eyebrow {max-width:69%;font-size:.675rem}
+  .notebook h1 {font-size:clamp(2rem,8.3vw,3.5rem);margin-bottom:14px;max-width:72%}
+  .notebook .folio {position:absolute;inset:7px 5px auto auto;width:29%;max-height:88px;z-index:-1}
+  .notebook .intro {font-size:.942rem;margin-bottom:7px}
+  .notebook .toolbar {padding:14px;gap:.6rem}
+  .notebook .edition {font-size:.75rem}
+  .notebook .stat {padding:10px 12px;gap:.6rem}
+  .notebook .stat span {font-size:.78rem}
+  .notebook .stat strong {font-size:1.5rem}
+  .notebook .pager:not([hidden]) {padding:8px 10px}
+  .notebook .list {max-height:14rem}
+  .notebook .detail-title {gap:5px}
+  .notebook .panel-body {padding:14px}
+}
+@media(max-width:600px) {
+  .notebook .toolbar {grid-template-columns:minmax(0,1fr)}
+  .notebook .actions,.notebook .edition,.notebook .picker {grid-column:1/-1;grid-row:auto}
+  .notebook .actions {justify-self:stretch}
+  .notebook .actions button {flex:1;padding-inline:.5rem}
+  .notebook .provider-grid {grid-template-columns:minmax(0,1fr)}
+  .notebook .pager:not([hidden]) {display:grid;grid-template-columns:1fr auto 1fr}
+  .notebook #return-site {grid-column:1/-1;width:100%;min-height:37px}
+  .notebook .pager button {padding:.4rem}
+  .notebook .table-wrap table {min-width:0}
+  .notebook .table-wrap :is(table,tbody) {display:block}
+  .notebook .table-wrap thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+  .notebook .table-wrap tbody tr {display:block;padding:.65rem 0;border-bottom:1px solid var(--line)}
+  .notebook .table-wrap td {display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.5rem;align-items:start;padding:3px 0;border:0}
+  .notebook .table-wrap td::before {content:attr(data-heading);font-size:.82rem;color:var(--muted);font-weight:600}
+  .notebook .table-wrap .badge {justify-self:start}
+}
+@media(max-width:405px) {
+  .notebook .masthead,.notebook .tool-views,.notebook main {padding-inline:10px}
+  .notebook .brandmark {display:none}
+  .notebook .hero .eyebrow {letter-spacing:.025em}
+  .notebook .hero {padding:14px}
+  .notebook .date-buttons {position:relative;grid-template-columns:1fr 1fr;gap:6px}
+  .notebook .date-buttons select {grid-row:1;grid-column:1/-1;border-radius:5px}
+  .notebook .date-buttons button {border-radius:5px;font-size:1rem}
+  .notebook .date-buttons #older::after {content:" Earlier"}
+  .notebook .date-buttons #newer::before {content:"Later "}
+  .notebook dl {grid-template-columns:minmax(0,1fr)}
+}
+@media print {
+  .notebook .folio,.notebook .directory,.notebook #pager {display:none}
+  .notebook .workspace {display:block}
+  .notebook .hero {color:black;background:white}
+  .notebook .hero :is(em,p,a) {color:black}
+}

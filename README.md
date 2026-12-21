@@ -7,6 +7,12 @@ Choose coolcode.ca and switch the capture date to compare weekly reports. The pu
 In Web performance, sort by Biggest speedups or Biggest slowdowns to find changes over 4, 12 or 24 weeks. Tap the chart or move its slider to compare the same dates. Search Canadian agencies or enter a public web address and press Check. Check another site to compare real phone loading times over matching 28-day periods. Live results stay in this tab. Save site keeps a shortcut on this device.
 <!-- /coolcode:guide -->
 
+## Read the weekly reports
+
+Use **Previous** and **Next** to move through matching websites, then **Back to list** to return to the selected row. Filter by name or coverage and use **Reset filters** to return to available reports on the current date.
+
+The arrows beside **Dated capture** step through the archive. **Open earlier report** shows the selected site's previous saved report when available. **Return to latest** reopens the newest capture. Provider dates can differ from capture dates. Changing dates clears local imports. **Clear local imports** removes all imported reports from this tab without switching dates.
+
 ## Actual coverage and limitations
 
 Twelve owner-authorized websites are configured: coolcode.ca, jsdyer.github.io, liminalhacker.com, slashaccess.com, jsdtechnologies.ca, jsd.technology, jeffreydyer.ca, nethush.com, interweb.international, funapps.ca, hackme.ca and superapp.ca. Five government rows remain uncollected coverage notes. Available reports depend on each provider response; an unavailable website is not assigned a grade.

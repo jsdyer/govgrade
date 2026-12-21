@@ -87,6 +87,24 @@ def main():
                 assert page.locator('#compare summary').is_visible()
                 assert not page.locator('#manage-sites').evaluate('el => el.open')
                 assert page.locator('a[href*=personal-tls]').count()>=1
+                if available_count > 1:
+                    page.locator('#next-site').click()
+                    assert page.locator('#position').inner_text().startswith('2 of ')
+                    page.locator('#return-site').click()
+                    assert page.evaluate("document.activeElement.matches('#sites button[aria-pressed=true]')")
+                    page.locator('#prior-site').click()
+                page.locator('#search').fill('no-such-site.invalid')
+                assert page.locator('#export').is_disabled()
+                page.locator('#reset').click()
+                assert page.locator('#search').input_value() == ''
+                if len(manifest['captures']) > 1:
+                    page.locator('#older').click()
+                    page.wait_for_selector('#filters:not([aria-busy])')
+                    assert page.input_value('#capture') == str(len(manifest['captures'])-2)
+                    page.locator('#latest').click()
+                    page.wait_for_selector('#filters:not([aria-busy])')
+                    assert page.input_value('#capture') == str(len(manifest['captures'])-1)
+                    assert page.locator('#newer').is_disabled()
                 page.locator('#coverage').select_option('all')
                 assert page.locator('#sites button').count()==site_count
                 assert 'CoolCode' in page.locator('#detail').inner_text()
@@ -113,6 +131,9 @@ def main():
                 assert 'unverified' in page.locator('#import-status').inner_text()
                 assert '<img src=x' in page.locator('#detail').inner_text()
                 assert page.locator('img').count()==0
+                page.locator('#clear-local').click()
+                assert not page.is_visible('#clear-local')
+                assert 'Local import' not in page.inner_text('#detail')
                 page.locator('#capture').dispatch_event('change')
                 page.locator('#detail tbody tr').first.wait_for()
                 page.locator('#coverage').select_option('all')
