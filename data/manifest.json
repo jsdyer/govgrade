@@ -59,6 +59,11 @@
       "captured_at": "2026-12-27T14:47:07Z",
       "path": "history/2026-12-27T144707Z.json",
       "sha256": "5e653642a93363fa01a2cfca51e13cd6f211e1eef67856c08f82b4176f1cd291"
+    },
+    {
+      "captured_at": "2026-12-27T16:47:03Z",
+      "path": "history/2026-12-27T164703Z.json",
+      "sha256": "cd643b8723cca90c501ccdba01997d4d129eea153983e9c6f42c8f578977ada9"
     }
   ],
   "schema_version": 1
