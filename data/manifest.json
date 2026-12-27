@@ -49,6 +49,11 @@
       "captured_at": "2026-12-20T13:45:24Z",
       "path": "history/2026-12-20T134524Z.json",
       "sha256": "f3d50f643db241520ddaa35b9c239c9baf8dfe907104cbb81b7379e01384486c"
+    },
+    {
+      "captured_at": "2026-12-27T09:49:46Z",
+      "path": "history/2026-12-27T094946Z.json",
+      "sha256": "2006901be9aee1497ea44e221e9ca6231d4b8dc6dbf9cfbefffca9c4ae093613"
     }
   ],
   "schema_version": 1
