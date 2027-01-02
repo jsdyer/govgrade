@@ -97,7 +97,7 @@ Typing and opening a saved shortcut filter locally. The **Check** button sends j
 
 Check two sites to compare them, or choose a weekly series in **Compare with**. HTTP and HTTPS results stay separate. Live results stay in memory until cleared or reloaded. **Save site** stores only the origin on this device. Shortcuts and live checks never change the weekly archive. When Google has too few visits or live checks are unavailable, the saved directory and external links remain available.
 
-The client sends `POST /api/govgrade/history` with JSON `{"origin":"https://www.canada.ca"}` to `https://coolcode-visitor-api.jeffdyer.workers.dev`. The Worker requires its own `GOOGLE_WEB_PERF_API_KEY` secret. GitHub Actions uses a separate secret of the same name for scheduled updates. Keep both out of browser code. A successful response contains `fetched_at`, `data.origin` and up to 40 oldest-first `data.rows` of `[firstDate, lastDate, LCP p75 in milliseconds]` for phones. The browser tests use fixtures to avoid consuming live quota.
+The client sends `POST /api/govgrade/history` with JSON `{"origin":"https://www.canada.ca"}` to `https://api.coolcode.ca`. The Worker requires its own `GOOGLE_WEB_PERF_API_KEY` secret. GitHub Actions uses a separate secret of the same name for scheduled updates. Keep both out of browser code. A successful response contains `fetched_at`, `data.origin` and up to 40 oldest-first `data.rows` of `[firstDate, lastDate, LCP p75 in milliseconds]` for phones. The browser tests use fixtures to avoid consuming live quota.
 
 ## Expand or customize web performance
 

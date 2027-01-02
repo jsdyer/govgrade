@@ -6,7 +6,7 @@ const versus=$('versus'), periods=$('periods');
 const seconds = n => n==null?'—':(n/1000).toFixed(2)+' s';
 const lab = $('lab-link'), field=$('crux-link'), pin=$('pin');
 const check=$('live-check'), notice=$('live-status');
-const endpoint='https://coolcode-visitor-api.jeffdyer.workers.dev/api/govgrade/history';
+const endpoint='https://api.coolcode.ca/api/govgrade/history';
 const node = (tag, text, cls='') => {
   const el=document.createElement(tag);
   el.textContent=text;

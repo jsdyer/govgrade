@@ -13,7 +13,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 def check_visitor_history(page):
     requests=[]
-    endpoint='https://coolcode-visitor-api.jeffdyer.workers.dev/api/govgrade/history'
+    endpoint='https://api.coolcode.ca/api/govgrade/history'
     def respond(route):
         request=route.request
         headers={'Access-Control-Allow-Origin':'*','Access-Control-Expose-Headers':'Retry-After',
